@@ -92,3 +92,14 @@ com.amazon.venezia
 com.amazon.firebat
 com.amazon.device.messaging
 com.amazon.vizzini
+
+# Xiaomi MiTV (venom, MediaTek m7632, 2026-11-26): «DO NOT DISABLE» de cleanyourtv examples/xiaomi-mitv-moor2,
+# verificado allí con dumpsys.
+com.mitv.livetv                          # TV en directo y el selector de entradas HDMI (.input.SelectInputActivity)
+mitv.service                             # PERSISTENT: TvServer, ajustes de la TV y teclas del mando
+com.mitv.overseaservice                  # PERSISTENT: el botón Netflix del mando
+com.mediatek.network                     # PERSISTENT: vigilancia de la red
+com.mediatek.tvinput                     # entradas HDMI y sintonizador
+com.mediatek.tv.service                  # servicio central de la TV
+com.mi.bluetooth                         # mando y emparejado Bluetooth
+com.xiaomi.android.tvsetup.partnercustomizer   # recibe las teclas Ajustes, Input y Xiaomi TV del mando

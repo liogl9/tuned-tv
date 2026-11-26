@@ -1,0 +1,26 @@
+# Nivel precaución: solo con --include-caution y con el OK explícito del dueño.
+# Formato: paquete [disable|uninstall]   # motivo
+# Lo que el dueño decide conservar se deja comentado con «# KEEP paquete   # motivo».
+# Fuente: cleanyourtv, examples/xiaomi-mitv-moor2 (firmware .2674). Pendiente de decidir con el dueño.
+
+# Actualizador de apps de Xiaomi (no del firmware: la OTA va por com.mitv.upgrader y Google, que se quedan).
+# Es el instalador de PatchWall, de las filas de Mi y de com.xm.webcontent, y los reactiva al actualizarlos
+# (en una MOOR2 volvió PatchWall a los 19 días). Deshabilitarlo lo evita.
+com.xiaomi.mitv.updateservice           # actualiza PatchWall y las filas de Mi; no es el firmware
+
+# Envío desde el móvil: el Chromecast integrado (com.google.android.apps.mediashell) sigue funcionando sin estos
+com.xiaomi.mitv.smartshare              # Mi Cast
+com.xiaomi.wfdsinkhelperservice         # duplicar pantalla (Miracast)
+
+# Apps preinstaladas
+com.xiaomi.mimusic2                     # Mi Music
+com.google.android.play.games           # Play Juegos
+com.google.android.youtube.tvmusic      # YouTube Music
+com.amazon.amazonvideo.livingroom       # Prime Video
+com.google.android.marvin.talkback      # lector de pantalla
+
+# Launcher limpio: no antes de instalarlo (run.py launcher), o el botón de inicio se queda sin destino.
+# setupwraith (asistente de primer arranque) también reclama Home y hay que deshabilitarlo, pero en esta TV es dueño
+# de redes wifi guardadas: antes hay que olvidar esa red y volver a unirse desde Ajustes, o la TV puede quedarse sin
+# wifi y sin ADB. Ver cleanyourtv docs/TROUBLESHOOTING.md, «The new launcher still doesn't own Home».
+# com.google.android.tungsten.setupwraith   # asistente de configuración; reclama Home

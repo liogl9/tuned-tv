@@ -1,0 +1,32 @@
+# Nivel seguro: telemetría, anuncios y relleno. Todo se DESHABILITA (reversible), nada se desinstala.
+# Formato: paquete [disable|uninstall]   # motivo   (disable por defecto)
+#
+# Fuente: cleanyourtv, examples/xiaomi-mitv-moor2 (MiTV-MOOR2, MOOR4 y MOOR6 con firmware RTM5.220609.003.2674, el
+# mismo que esta TV): cinco teles, cada paquete deshabilitado sin incidencias y sin volver tras reiniciar.
+# Cruzado con esta TV el 2026-11-26 (138 paquetes, build RTM5.220609.003.2674). com.mitv.milinkservice y
+# com.graymatrix.did (ZEE5) no vienen en esta TV.
+#
+# Ojo: com.xiaomi.mitv.updateservice (ver packages.caution) reinstala PatchWall y las filas de Mi al actualizarlas,
+# y una actualización vuelve a activar el paquete. Si vuelven, `--action debloat` los deshabilita otra vez.
+
+# Telemetría y analítica
+com.miui.tv.analytics                   # analítica de Xiaomi
+com.xiaomi.statistic                    # estadísticas de uso de Xiaomi
+com.xiaomi.tvqs.overseas                # Firebase analytics; descarga sin avisar (DOWNLOAD_WITHOUT_NOTIFICATION)
+com.google.android.partnersetup         # pings de atribución RLZ de Google a partners
+com.google.android.feedback             # «Enviar comentarios» a Google
+
+# Anuncios, promos y filas de contenido del inicio
+com.mitv.tvhome.oemtab                  # fila de anuncios (tiene ACCESS_ADSERVICES_AD_ID y _ATTRIBUTION)
+com.mitv.tvhome.michannel               # filas de contenido de Mi
+com.mitv.tvhome.mitvplus                # Mi TV+: canales gratuitos con anuncios
+com.mitv.tvhome.atv                     # PatchWall, el inicio de Xiaomi; aquí no es candidato a Home
+com.xm.webcontent                       # WebView de promociones de Xiaomi
+
+# Modo tienda y relleno de Xiaomi
+fusion.android.tv.demo                  # bucle de demostración de tienda
+com.xiaomi.mitv.tvmanager               # «TV Manager», limpiador
+com.mitv.toolhouse                      # utilidades de Xiaomi sin uso
+com.xiaomi.mitv.manualhelp              # manual en pantalla
+com.xiaomo.tv.milegal                   # avisos legales
+android.autoinstalls.config.xiaomi.amelie   # configuración que instala apps de partners sin preguntar
