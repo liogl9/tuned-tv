@@ -1,8 +1,8 @@
-From e21f80b7f5d4f80a7ad6f5e087296cf09e9f57dc Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ignaciopd3 <210892957+ignaciopd3@users.noreply.github.com>
 Date: Mon, 23 Nov 2026 21:25:44 +0100
-Subject: [PATCH 19/26] GuardRevival puts the helpers back with
- restore_key_services; stock_home_redirect checks the front on connect
+Subject: [PATCH] GuardRevival puts the helpers back with restore_key_services;
+ stock_home_redirect checks the front on connect
 
 On Fire OS Home is Amazon's, so after a force stop nothing started this launcher
 again: Android had taken HomeKeyService off the accessibility list and the stock
@@ -22,7 +22,7 @@ redirects when it is the stock home.
  3 files changed, 52 insertions(+), 4 deletions(-)
 
 diff --git a/launcher/app/src/main/AndroidManifest.xml b/launcher/app/src/main/AndroidManifest.xml
-index c5a6c96..d64b47e 100644
+index ca18afa9..beda8b29 100644
 --- a/launcher/app/src/main/AndroidManifest.xml
 +++ b/launcher/app/src/main/AndroidManifest.xml
 @@ -18,6 +18,10 @@
@@ -37,7 +37,7 @@ index c5a6c96..d64b47e 100644
           this permission (protection level normal, so it is granted at install). Ignored on other TVs. -->
      <uses-permission android:name="yandex.tv.permission.ACCESS_TV_SOURCE" />
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/GuardRevival.java b/launcher/app/src/main/java/com/gathin/tvhome/GuardRevival.java
-index e807976..e6667d4 100644
+index e8079761..e6667d43 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/GuardRevival.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/GuardRevival.java
 @@ -26,17 +26,25 @@ public class GuardRevival extends NotificationListenerService {
@@ -69,7 +69,7 @@ index e807976..e6667d4 100644
  
      private void stopWaiting() {
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java b/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
-index 74e910e..4195a33 100644
+index 74e910ea..4195a337 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
 @@ -5,6 +5,8 @@ import android.accessibilityservice.AccessibilityServiceInfo;
@@ -141,5 +141,5 @@ index 74e910e..4195a33 100644
          handler.removeCallbacks(uncover);
          if (cover != null) {
 -- 
-2.54.0.windows.1
+2.42.0.windows.2
 

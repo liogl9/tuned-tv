@@ -1,7 +1,7 @@
-From c5793b47f9fa407e6586c681ed2227c2bada092b Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ignaciopd3 <210892957+ignaciopd3@users.noreply.github.com>
 Date: Tue, 17 Nov 2026 17:11:47 +0100
-Subject: [PATCH 01/26] RemoteKeys: an input: target that is a tuner opens its
+Subject: [PATCH] RemoteKeys: an input: target that is a tuner opens its
  channel collection
 
 On a TCL G05 (MediaTek, Android 11) the tuner's passthrough URI leaves the last
@@ -14,7 +14,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 16 insertions(+), 3 deletions(-)
 
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/RemoteKeys.java b/launcher/app/src/main/java/com/gathin/tvhome/RemoteKeys.java
-index 6fd9d9d..84219f6 100644
+index 6fd9d9d1..84219f67 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/RemoteKeys.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/RemoteKeys.java
 @@ -8,6 +8,8 @@ import android.content.Context;
@@ -59,5 +59,5 @@ index 6fd9d9d..84219f6 100644
              // Aimed at the Live TV app first, as the Inputs menu does: an app that also claims the channel URI
              // (the Fluffy file manager on a TCL G03) turned the press into a chooser.
 -- 
-2.54.0.windows.1
+2.42.0.windows.2
 

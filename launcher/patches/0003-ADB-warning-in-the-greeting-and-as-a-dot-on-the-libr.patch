@@ -1,7 +1,7 @@
-From 1c8a4660987a3b19add5add334509ee4454b9a3c Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ignaciopd3 <210892957+ignaciopd3@users.noreply.github.com>
 Date: Wed, 18 Nov 2026 07:48:47 +0100
-Subject: [PATCH 03/26] ADB warning in the greeting and as a dot on the library
+Subject: [PATCH] ADB warning in the greeting and as a dot on the library
  button; weather lines never cut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,7 +25,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  delete mode 100644 launcher/app/src/main/res/drawable/ic_terminal.xml
 
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/AdbWarning.java b/launcher/app/src/main/java/com/gathin/tvhome/AdbWarning.java
-index b5c0d8c..2920982 100644
+index b5c0d8c9..29209822 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/AdbWarning.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/AdbWarning.java
 @@ -1,10 +1,9 @@
@@ -43,7 +43,7 @@ index b5c0d8c..2920982 100644
  final class AdbWarning {
      private AdbWarning() { }
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/Config.java b/launcher/app/src/main/java/com/gathin/tvhome/Config.java
-index 0c6b167..06600dc 100644
+index 0c6b1675..06600dc8 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/Config.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/Config.java
 @@ -142,8 +142,8 @@ final class Config {
@@ -97,7 +97,7 @@ index 0c6b167..06600dc 100644
  
      /**
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
-index 91430d0..01300e3 100644
+index 91430d0a..01300e38 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
 @@ -30,6 +30,7 @@ import android.graphics.drawable.BitmapDrawable;
@@ -267,7 +267,7 @@ index 91430d0..01300e3 100644
      /** vpn_pill: the pill outlined in green with a lock while a VPN is up, outlined in red "VPN off" while it is not;
 diff --git a/launcher/app/src/main/res/drawable/ic_terminal.xml b/launcher/app/src/main/res/drawable/ic_terminal.xml
 deleted file mode 100644
-index 289bb0d..0000000
+index 289bb0d6..00000000
 --- a/launcher/app/src/main/res/drawable/ic_terminal.xml
 +++ /dev/null
 @@ -1,10 +0,0 @@
@@ -282,7 +282,7 @@ index 289bb0d..0000000
 -        android:strokeLineJoin="round" android:pathData="M12,16h7" />
 -</vector>
 diff --git a/launcher/app/src/main/res/layout/activity_main.xml b/launcher/app/src/main/res/layout/activity_main.xml
-index f33a60d..5d8211f 100644
+index f33a60db..5d8211f8 100644
 --- a/launcher/app/src/main/res/layout/activity_main.xml
 +++ b/launcher/app/src/main/res/layout/activity_main.xml
 @@ -351,7 +351,7 @@
@@ -320,7 +320,7 @@ index f33a60d..5d8211f 100644
                      android:id="@+id/btnInputs"
                      style="@style/TopButton"
 diff --git a/launcher/app/src/main/res/values-es/strings.xml b/launcher/app/src/main/res/values-es/strings.xml
-index abe30d9..753e0a3 100644
+index abe30d9e..753e0a3b 100644
 --- a/launcher/app/src/main/res/values-es/strings.xml
 +++ b/launcher/app/src/main/res/values-es/strings.xml
 @@ -87,7 +87,7 @@
@@ -333,7 +333,7 @@ index abe30d9..753e0a3 100644
      <string name="home_settings_help">Elige tu inicio original para dejar de usar CleanYourTV como inicio, o CleanYourTV para volver a él. El lanzador original tiene que estar activado y el televisor debe ofrecer un selector de inicio; si estaba desactivado, usa antes el script de restauración.</string>
      <string name="rows_below_dock_label">Filas debajo del dock</string>
 diff --git a/launcher/app/src/main/res/values/config.xml b/launcher/app/src/main/res/values/config.xml
-index 051931d..f2ca738 100644
+index 051931d7..f2ca7388 100644
 --- a/launcher/app/src/main/res/values/config.xml
 +++ b/launcher/app/src/main/res/values/config.xml
 @@ -493,10 +493,10 @@
@@ -352,7 +352,7 @@ index 051931d..f2ca738 100644
      <!-- Time-of-day backdrop behind everything: a dark gradient that follows the clock, with a warm
           horizon glow around sunrise and sunset. 0 keeps the plain background (the default); 1 to 100
 diff --git a/launcher/app/src/main/res/values/strings.xml b/launcher/app/src/main/res/values/strings.xml
-index 6d81d48..61d052b 100644
+index 6d81d483..61d052b7 100644
 --- a/launcher/app/src/main/res/values/strings.xml
 +++ b/launcher/app/src/main/res/values/strings.xml
 @@ -46,7 +46,7 @@
@@ -365,5 +365,5 @@ index 6d81d48..61d052b 100644
      <string name="home_settings_help">Select your original home to stop using CleanYourTV as Home, or CleanYourTV to switch back. The original launcher must be enabled and your TV must provide a home picker; use the restore script first if it was disabled.</string>
      <string name="launcher_settings">Launcher settings</string>
 -- 
-2.54.0.windows.1
+2.42.0.windows.2
 

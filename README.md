@@ -54,35 +54,13 @@ Tuned TV switches it off with the TV's own developer tools, one reviewed step at
   do what you want. On Fire TV it even takes over the Home button, which Fire OS normally keeps to itself.
 - **Terrestrial channels in order.** Tune and sort channels your way, with each channel's best version on its number:
   UHD if your TV supports it, HD if not. You decide. [How](docs/guides/channels.md).
-- **Your home on the TV** (optional): door and gas alerts over whatever you watch, and light and heater on a button,
-  with Smart Life / Tuya. [See below](#your-home-on-the-tv).
 - **Per-model profiles.** Each TV model gets a folder with its lists, settings and notes, so the next person with that
   model starts from a tested setup. [Add yours](CONTRIBUTING.md).
-
-## Your home on the TV
-
-<p align="center">
-  <img src="docs/images/casa.en.jpg" width="100%" alt="Smart home on the TV: door open, still open and closed alerts; gas alarm over a darkened screen; light and heater buttons; home temperature and humidity">
-</p>
-
-With the **Casa** add-on and Smart Life / Tuya devices, the TV alerts you about the door and the gas over whatever you
-are watching, and switches the light or the heater from the home screen or a remote button. Step by step in the
-[smart home guide](docs/guides/home-automation.md). With [Home Assistant](docs/guides/home-assistant.md), any
-brand works, and a doorbell card shows who is at the door with live video and opens the gate or the door
-(experimental).
-
-> [!NOTE]
-> **You need smart devices.** Each feature comes with its own, compatible with Smart Life / Tuya: a Wi-Fi plug for the
-> light, another for the heater, a door sensor, a gas detector and a temperature and humidity sensor. Add only the
-> ones you want. The [guide](docs/guides/home-automation.md#what-you-need) says what to look for.
-
-<sub>Drawn with the add-on's colours, sizes and English texts. On a TV in Spanish the same alerts come out in
-Spanish: Casa follows the TV's language.</sub>
 
 ## Remote buttons
 
 <p align="center">
-  <img src="docs/images/botones.en.png" width="100%" alt="Remote buttons: on the TCL, Netflix, YouTube and Prime Video open their app, TCL Home and Web go to HDMI 1 and 2, the TCL button opens the app you choose and yellow switches the light; on the Fire TV, Home goes to the clean home screen, TV opens the app you choose and the phone works as a spare remote">
+  <img src="docs/images/botones.en.png" width="100%" alt="Remote buttons: on the TCL, Netflix, YouTube and Prime Video open their app, TCL Home and Web go to HDMI 1 and 2, the TCL button opens the app you choose; on the Fire TV, Home goes to the clean home screen, TV opens the app you choose and the phone works as a spare remote">
 </p>
 
 They are set in each profile's `launcher/config.json` (`app_keys` and `redirect_apps`) and, where the firmware reads

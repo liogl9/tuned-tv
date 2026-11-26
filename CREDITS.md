@@ -10,8 +10,7 @@ Tuned TV se apoya en estos proyectos. ¡Gracias!
 - **The launcher.** Tuned TV builds cleanyourtv's launcher at the commit in
   [`launcher/patches/BASE`](launcher/patches/BASE), with the patches in [`launcher/patches/`](launcher/patches/) on top.
 - **The add-ons** listed in [`launcher/patches/ADDONS`](launcher/patches/ADDONS) live in cleanyourtv's `addons/` and
-  keep their authors: weather by @Sumyabazar1, remote-access by @maxhayim. The Casa add-on comes from Tuned TV's
-  patches.
+  keep their authors: weather by @Sumyabazar1, remote-access by @maxhayim.
 - **Android TV debloat lists:** the TCL C845 profile starts from cleanyourtv's G05 examples (65C735, 55C728, 65C935,
   65C745 and 55C735). Its model catalogue at [cleanyour.tv/tvs](https://cleanyour.tv/tvs) is the recommended starting
   point for new Android TV profiles.
@@ -24,7 +23,7 @@ Tuned TV se apoya en estos proyectos. ¡Gracias!
   is adapted from dumbtv's catalogue entry `fireos-amazon-aftka-ps7713`, tested on three sticks by harupong, Elv1sh and
   rotenaple. That file is therefore under **CC BY-SA 4.0**, and so are lists derived from it.
 - **Fire OS privacy settings and protected packages** (in `lib/protected.list`).
-- **Techniques** behind launcher patches 0018 and 0019, re-implemented without copying code:
+- **Techniques** behind launcher patches 0012 and 0013, re-implemented without copying code:
   - the Home button takeover through an accessibility service;
   - the launch through an exact alarm under a cover, with `min_futurity=0`;
   - reading the app in front from UsageStats;
@@ -47,23 +46,8 @@ show `004.jpg` ("Lake Mystery, Canterbury, New Zealand 05" by Michal Klajban), `
 turquoise water pool in Luang Prabang province Laos" by Basile Morin) and crops of other wallpapers from that list,
 all CC BY-SA.
 
-## Bundled in the Casa add-on
-
-- [WebRTC Android SDK](https://github.com/webrtc-sdk/android) (BSD 3-Clause), a build of Google's
-  [libwebrtc](https://webrtc.googlesource.com/src/) (BSD 3-Clause): the doorbell card's live video.
-- [Eclipse Paho MQTT client](https://github.com/eclipse/paho.mqtt.java) (EPL 2.0 / EDL 1.0): Tuya's cloud messages.
-- The doorbell card's hold-to-act ring and the lesson about a second video next to a playing one come from
-  cleanyourtv's **Frigate Glance** add-on by @nickld (MIT), itself after [Peek](https://github.com/casi-3/peek).
-  Home Assistant's WebSocket and WebRTC messages follow [Home Assistant](https://github.com/home-assistant/core)'s
-  code and developer docs (Apache 2.0).
-
 ## Libraries used at run time (not bundled)
 
-- [tuya-device-sharing-sdk](https://github.com/tuya/tuya-device-sharing-sdk) and
-  [tinytuya](https://github.com/jasonacox/tinytuya) (both MIT) are used by the optional Casa tools in `tools/`, which
-  you install yourself. `tools/casa_probe.py` signs in through Tuya's device sharing with
-  [Home Assistant](https://github.com/home-assistant/core)'s public client registration (Apache 2.0), the same QR
-  flow as Home Assistant's Tuya integration.
 - [Control D](https://controld.com)'s free public resolver `p2.freedns.controld.com` is the private DNS the example
   profiles set; any DNS-over-TLS resolver works.
 
@@ -71,6 +55,4 @@ all CC BY-SA.
 
 Android TV, Google TV and Chromecast are trademarks of Google LLC. Fire TV, Fire OS, Alexa and Prime Video are
 trademarks of Amazon.com, Inc. LG and webOS are trademarks of LG Electronics. Samsung and Tizen are trademarks of
-Samsung Electronics. TCL is a trademark of TCL Corporation. Ring is a trademark of Ring LLC, an Amazon company. Nuki is a trademark of
-Nuki Home Solutions GmbH. Home Assistant is a trademark of the Open Home Foundation. Tuned TV is not affiliated with any
-of them.
+Samsung Electronics. TCL is a trademark of TCL Corporation. Tuned TV is not affiliated with any of them.

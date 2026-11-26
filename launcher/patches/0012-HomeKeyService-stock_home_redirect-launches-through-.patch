@@ -1,8 +1,8 @@
-From 7bf72034b3356d20de7b93c2e4bb456b95172de9 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ignaciopd3 <210892957+ignaciopd3@users.noreply.github.com>
 Date: Mon, 23 Nov 2026 20:03:11 +0100
-Subject: [PATCH 18/26] HomeKeyService: stock_home_redirect launches through an
- exact alarm under a cover
+Subject: [PATCH] HomeKeyService: stock_home_redirect launches through an exact
+ alarm under a cover
 
 Fire OS holds back app starts for 5 s after Home (APP_SWITCH_DELAY_TIME), so the
 redirect left Amazon's home, ads and all, on screen for 5 s. An alarm's PendingIntent
@@ -15,7 +15,7 @@ MainActivity has focus (1.5 s at most). Technique from dumbtv's Guard (MIT).
  2 files changed, 135 insertions(+), 4 deletions(-)
 
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java b/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
-index c4acc83..74e910e 100644
+index c4acc833..74e910ea 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
 @@ -2,6 +2,9 @@ package com.gathin.tvhome;
@@ -211,10 +211,10 @@ index c4acc83..74e910e 100644
  
      /** stock_home_redirect while Android's Home is still the stock launcher (launcherx on Google TV outranks this
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
-index 5ad9856..fb87775 100644
+index 8cd3c343..f9f2d633 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
-@@ -1406,6 +1406,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
+@@ -1403,6 +1403,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
      public void onWindowFocusChanged(boolean hasFocus) {
          super.onWindowFocusChanged(hasFocus);
          if (hasFocus) {
@@ -223,5 +223,5 @@ index 5ad9856..fb87775 100644
              if (libraryFocusPending && appLibrary == null) focusLibrary();
              showCardPrompt();
 -- 
-2.54.0.windows.1
+2.42.0.windows.2
 

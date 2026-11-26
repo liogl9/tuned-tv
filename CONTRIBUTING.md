@@ -137,18 +137,6 @@ uv run python -m tvopt.core.privacy
   `git format-patch` into `launcher/patches/`, keeping the numbering. Send fixes that are not specific to Tuned TV
   upstream to cleanyourtv too.
 
-## Home automation and the doorbell
-
-Casa's Home Assistant side ([guide](docs/guides/home-assistant.md)) is experimental: it has not met a real doorbell
-yet. What helps most:
-
-- **A test report** in an issue: the doorbell or camera (brand, model), the lock or intercom, your Home Assistant
-  version, the TV, and what worked (the card, the video, the sound, opening). Hide addresses and tokens.
-- **Code** follows the add-ons' way: Java in a cleanyourtv clone (`addons/casa`), a JVM test for every piece that does
-  not need a screen (`./gradlew testReleaseUnitTest`), then `git format-patch` into `launcher/patches/`. Home Assistant
-  is faked in the tests (`FakeWsServer`), so nobody needs a doorbell to change the logic.
-- **The card's look** is chosen on a mockup first; `TimbreCard` is the only class that knows its shape.
-
 ## Translations
 
 Everything on the TV follows the TV's language. English is the default and Spanish is complete; any other language
@@ -156,10 +144,8 @@ falls back to English until someone translates it.
 
 - **The launcher's Tuned TV texts** live in its `strings.xml` (`values/` in English, `values-es/` in Spanish), added
   by the patches in `launcher/patches/`.
-- **The Casa add-on** has its texts in `addons/casa/app/src/main/res/values*/strings.xml`.
 - **To add a language**, create `values-<code>/strings.xml` (for example `values-fr/`) with the same names, commit it
-  in a cleanyourtv clone and export the patch. Casa's tests check that every language has every text with the same
-  placeholders.
+  in a cleanyourtv clone and export the patch.
 - Translations cost nothing at run time: Android picks the TV's language once, when the app starts.
 - **The tool on the computer** writes its messages in Spanish inside `tr()` and keeps the English in
   `tvopt/core/i18n_en.py`. A new message needs its English line; `tests/test_i18n.py` fails otherwise, and also if a

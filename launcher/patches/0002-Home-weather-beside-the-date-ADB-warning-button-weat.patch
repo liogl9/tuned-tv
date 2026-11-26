@@ -1,8 +1,8 @@
-From f13a3dc1ae02f0f831578a3ff4e4ccc4f64f77cf Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ignaciopd3 <210892957+ignaciopd3@users.noreply.github.com>
 Date: Tue, 17 Nov 2026 23:13:10 +0100
-Subject: [PATCH 02/26] Home weather beside the date, ADB warning button,
- weather in the clock screensaver
+Subject: [PATCH] Home weather beside the date, ADB warning button, weather in
+ the clock screensaver
 
 - addons/weather: NowProvider publishes the weather now (no place or position),
   fetching only when read and the copy is older than 30 min; NowText + tests.
@@ -57,7 +57,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  create mode 100644 launcher/app/src/test/java/com/gathin/tvhome/WeatherNowTest.java
 
 diff --git a/addons/weather/app/src/main/AndroidManifest.xml b/addons/weather/app/src/main/AndroidManifest.xml
-index f713c33..e268923 100644
+index f713c336..e2689238 100644
 --- a/addons/weather/app/src/main/AndroidManifest.xml
 +++ b/addons/weather/app/src/main/AndroidManifest.xml
 @@ -30,5 +30,13 @@
@@ -76,7 +76,7 @@ index f713c33..e268923 100644
  </manifest>
 diff --git a/addons/weather/app/src/main/java/io/github/sumyabazar1/weather/NowProvider.java b/addons/weather/app/src/main/java/io/github/sumyabazar1/weather/NowProvider.java
 new file mode 100644
-index 0000000..f497ab9
+index 00000000..f497ab91
 --- /dev/null
 +++ b/addons/weather/app/src/main/java/io/github/sumyabazar1/weather/NowProvider.java
 @@ -0,0 +1,104 @@
@@ -186,7 +186,7 @@ index 0000000..f497ab9
 +}
 diff --git a/addons/weather/app/src/main/java/io/github/sumyabazar1/weather/NowText.java b/addons/weather/app/src/main/java/io/github/sumyabazar1/weather/NowText.java
 new file mode 100644
-index 0000000..ab7c69a
+index 00000000..ab7c69a0
 --- /dev/null
 +++ b/addons/weather/app/src/main/java/io/github/sumyabazar1/weather/NowText.java
 @@ -0,0 +1,35 @@
@@ -227,7 +227,7 @@ index 0000000..ab7c69a
 +}
 diff --git a/addons/weather/app/src/test/java/io/github/sumyabazar1/weather/NowTextTest.java b/addons/weather/app/src/test/java/io/github/sumyabazar1/weather/NowTextTest.java
 new file mode 100644
-index 0000000..ac3981a
+index 00000000..ac3981ac
 --- /dev/null
 +++ b/addons/weather/app/src/test/java/io/github/sumyabazar1/weather/NowTextTest.java
 @@ -0,0 +1,63 @@
@@ -296,7 +296,7 @@ index 0000000..ac3981a
 +}
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/AdbWarning.java b/launcher/app/src/main/java/com/gathin/tvhome/AdbWarning.java
 new file mode 100644
-index 0000000..b5c0d8c
+index 00000000..b5c0d8c9
 --- /dev/null
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/AdbWarning.java
 @@ -0,0 +1,36 @@
@@ -337,7 +337,7 @@ index 0000000..b5c0d8c
 +    }
 +}
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/ClockDream.java b/launcher/app/src/main/java/com/gathin/tvhome/ClockDream.java
-index bbf8ab8..b6ccc18 100644
+index bbf8ab86..b6ccc18a 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/ClockDream.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/ClockDream.java
 @@ -1,6 +1,10 @@
@@ -407,7 +407,7 @@ index bbf8ab8..b6ccc18 100644
 +    }
  }
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/Config.java b/launcher/app/src/main/java/com/gathin/tvhome/Config.java
-index 0d336c9..0c6b167 100644
+index 0d336c94..0c6b1675 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/Config.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/Config.java
 @@ -140,6 +140,10 @@ final class Config {
@@ -460,7 +460,7 @@ index 0d336c9..0c6b167 100644
  
      /**
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/GameDay.java b/launcher/app/src/main/java/com/gathin/tvhome/GameDay.java
-index 8a3bf58..c219dd2 100644
+index 8a3bf581..c219dd20 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/GameDay.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/GameDay.java
 @@ -57,17 +57,26 @@ final class GameDay {
@@ -494,7 +494,7 @@ index 8a3bf58..c219dd2 100644
              return null;
          }
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
-index eccf73f..91430d0 100644
+index eccf73fe..91430d0a 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
 @@ -16,6 +16,7 @@ import android.content.pm.ApplicationInfo;
@@ -690,7 +690,7 @@ index eccf73f..91430d0 100644
      private void updateVpnPill(boolean vpn) {
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/WeatherNow.java b/launcher/app/src/main/java/com/gathin/tvhome/WeatherNow.java
 new file mode 100644
-index 0000000..81790bd
+index 00000000..81790bda
 --- /dev/null
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/WeatherNow.java
 @@ -0,0 +1,151 @@
@@ -847,7 +847,7 @@ index 0000000..81790bd
 +}
 diff --git a/launcher/app/src/main/res/drawable/ic_terminal.xml b/launcher/app/src/main/res/drawable/ic_terminal.xml
 new file mode 100644
-index 0000000..289bb0d
+index 00000000..289bb0d6
 --- /dev/null
 +++ b/launcher/app/src/main/res/drawable/ic_terminal.xml
 @@ -0,0 +1,10 @@
@@ -863,7 +863,7 @@ index 0000000..289bb0d
 +</vector>
 diff --git a/launcher/app/src/main/res/drawable/ic_weather_cloud.xml b/launcher/app/src/main/res/drawable/ic_weather_cloud.xml
 new file mode 100644
-index 0000000..ac9a3c0
+index 00000000..ac9a3c09
 --- /dev/null
 +++ b/launcher/app/src/main/res/drawable/ic_weather_cloud.xml
 @@ -0,0 +1,8 @@
@@ -877,7 +877,7 @@ index 0000000..ac9a3c0
 +</vector>
 diff --git a/launcher/app/src/main/res/drawable/ic_weather_fog.xml b/launcher/app/src/main/res/drawable/ic_weather_fog.xml
 new file mode 100644
-index 0000000..4599d77
+index 00000000..4599d772
 --- /dev/null
 +++ b/launcher/app/src/main/res/drawable/ic_weather_fog.xml
 @@ -0,0 +1,10 @@
@@ -893,7 +893,7 @@ index 0000000..4599d77
 +</vector>
 diff --git a/launcher/app/src/main/res/drawable/ic_weather_moon.xml b/launcher/app/src/main/res/drawable/ic_weather_moon.xml
 new file mode 100644
-index 0000000..6e1baa2
+index 00000000..6e1baa2f
 --- /dev/null
 +++ b/launcher/app/src/main/res/drawable/ic_weather_moon.xml
 @@ -0,0 +1,8 @@
@@ -907,7 +907,7 @@ index 0000000..6e1baa2
 +</vector>
 diff --git a/launcher/app/src/main/res/drawable/ic_weather_partly.xml b/launcher/app/src/main/res/drawable/ic_weather_partly.xml
 new file mode 100644
-index 0000000..b3dbbbd
+index 00000000..b3dbbbd8
 --- /dev/null
 +++ b/launcher/app/src/main/res/drawable/ic_weather_partly.xml
 @@ -0,0 +1,12 @@
@@ -925,7 +925,7 @@ index 0000000..b3dbbbd
 +</vector>
 diff --git a/launcher/app/src/main/res/drawable/ic_weather_rain.xml b/launcher/app/src/main/res/drawable/ic_weather_rain.xml
 new file mode 100644
-index 0000000..409927f
+index 00000000..409927f6
 --- /dev/null
 +++ b/launcher/app/src/main/res/drawable/ic_weather_rain.xml
 @@ -0,0 +1,10 @@
@@ -941,7 +941,7 @@ index 0000000..409927f
 +</vector>
 diff --git a/launcher/app/src/main/res/drawable/ic_weather_snow.xml b/launcher/app/src/main/res/drawable/ic_weather_snow.xml
 new file mode 100644
-index 0000000..d570800
+index 00000000..d5708007
 --- /dev/null
 +++ b/launcher/app/src/main/res/drawable/ic_weather_snow.xml
 @@ -0,0 +1,10 @@
@@ -957,7 +957,7 @@ index 0000000..d570800
 +</vector>
 diff --git a/launcher/app/src/main/res/drawable/ic_weather_storm.xml b/launcher/app/src/main/res/drawable/ic_weather_storm.xml
 new file mode 100644
-index 0000000..2f70194
+index 00000000..2f701941
 --- /dev/null
 +++ b/launcher/app/src/main/res/drawable/ic_weather_storm.xml
 @@ -0,0 +1,10 @@
@@ -973,7 +973,7 @@ index 0000000..2f70194
 +</vector>
 diff --git a/launcher/app/src/main/res/drawable/ic_weather_sun.xml b/launcher/app/src/main/res/drawable/ic_weather_sun.xml
 new file mode 100644
-index 0000000..ff931f1
+index 00000000..ff931f1e
 --- /dev/null
 +++ b/launcher/app/src/main/res/drawable/ic_weather_sun.xml
 @@ -0,0 +1,10 @@
@@ -988,7 +988,7 @@ index 0000000..ff931f1
 +        android:strokeLineJoin="round" android:pathData="M12,2.5v2M12,19.5v2M2.5,12h2M19.5,12h2M5.3,5.3l1.4,1.4M17.3,17.3l1.4,1.4M5.3,18.7l1.4,-1.4M17.3,6.7l1.4,-1.4" />
 +</vector>
 diff --git a/launcher/app/src/main/res/layout/activity_main.xml b/launcher/app/src/main/res/layout/activity_main.xml
-index 4dd006b..f33a60d 100644
+index 4dd006b4..f33a60db 100644
 --- a/launcher/app/src/main/res/layout/activity_main.xml
 +++ b/launcher/app/src/main/res/layout/activity_main.xml
 @@ -299,6 +299,75 @@
@@ -1084,7 +1084,7 @@ index 4dd006b..f33a60d 100644
                      android:id="@+id/btnInputs"
                      style="@style/TopButton"
 diff --git a/launcher/app/src/main/res/layout/dream_clock.xml b/launcher/app/src/main/res/layout/dream_clock.xml
-index b059bfa..f2952f3 100644
+index b059bfa0..f2952f39 100644
 --- a/launcher/app/src/main/res/layout/dream_clock.xml
 +++ b/launcher/app/src/main/res/layout/dream_clock.xml
 @@ -61,5 +61,21 @@
@@ -1110,7 +1110,7 @@ index b059bfa..f2952f3 100644
      </LinearLayout>
  </FrameLayout>
 diff --git a/launcher/app/src/main/res/values-es/strings.xml b/launcher/app/src/main/res/values-es/strings.xml
-index 1d5f8b5..abe30d9 100644
+index 1d5f8b53..abe30d9e 100644
 --- a/launcher/app/src/main/res/values-es/strings.xml
 +++ b/launcher/app/src/main/res/values-es/strings.xml
 @@ -87,6 +87,7 @@
@@ -1122,7 +1122,7 @@ index 1d5f8b5..abe30d9 100644
      <string name="home_settings_help">Elige tu inicio original para dejar de usar CleanYourTV como inicio, o CleanYourTV para volver a él. El lanzador original tiene que estar activado y el televisor debe ofrecer un selector de inicio; si estaba desactivado, usa antes el script de restauración.</string>
      <string name="rows_below_dock_label">Filas debajo del dock</string>
 diff --git a/launcher/app/src/main/res/values/config.xml b/launcher/app/src/main/res/values/config.xml
-index a32a106..051931d 100644
+index a32a1068..051931d7 100644
 --- a/launcher/app/src/main/res/values/config.xml
 +++ b/launcher/app/src/main/res/values/config.xml
 @@ -488,6 +488,16 @@
@@ -1143,7 +1143,7 @@ index a32a106..051931d 100644
           horizon glow around sunrise and sunset. 0 keeps the plain background (the default); 1 to 100
           sets its opacity. Around 60 reads clearly without hiding a wallpaper. Can also be set with
 diff --git a/launcher/app/src/main/res/values/strings.xml b/launcher/app/src/main/res/values/strings.xml
-index 2b2b53e..6d81d48 100644
+index 2b2b53eb..6d81d483 100644
 --- a/launcher/app/src/main/res/values/strings.xml
 +++ b/launcher/app/src/main/res/values/strings.xml
 @@ -46,6 +46,7 @@
@@ -1156,7 +1156,7 @@ index 2b2b53e..6d81d48 100644
      <string name="launcher_settings">Launcher settings</string>
 diff --git a/launcher/app/src/test/java/com/gathin/tvhome/AdbWarningTest.java b/launcher/app/src/test/java/com/gathin/tvhome/AdbWarningTest.java
 new file mode 100644
-index 0000000..52cf2f6
+index 00000000..52cf2f66
 --- /dev/null
 +++ b/launcher/app/src/test/java/com/gathin/tvhome/AdbWarningTest.java
 @@ -0,0 +1,38 @@
@@ -1200,7 +1200,7 @@ index 0000000..52cf2f6
 +}
 diff --git a/launcher/app/src/test/java/com/gathin/tvhome/WeatherNowTest.java b/launcher/app/src/test/java/com/gathin/tvhome/WeatherNowTest.java
 new file mode 100644
-index 0000000..858fe89
+index 00000000..858fe890
 --- /dev/null
 +++ b/launcher/app/src/test/java/com/gathin/tvhome/WeatherNowTest.java
 @@ -0,0 +1,53 @@
@@ -1258,5 +1258,5 @@ index 0000000..858fe89
 +    }
 +}
 -- 
-2.54.0.windows.1
+2.42.0.windows.2
 

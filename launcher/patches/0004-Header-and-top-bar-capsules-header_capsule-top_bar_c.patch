@@ -1,8 +1,7 @@
-From 15739b9f05d6e9bf2d6aee5cf2ec07f663fede4b Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ignaciopd3 <210892957+ignaciopd3@users.noreply.github.com>
 Date: Wed, 18 Nov 2026 16:57:13 +0100
-Subject: [PATCH 04/26] Header and top-bar capsules (header_capsule,
- top_bar_capsule)
+Subject: [PATCH] Header and top-bar capsules (header_capsule, top_bar_capsule)
 
 header_capsule puts dark glass behind the greeting, clock, date and weather,
 sized to them, so the header reads over a bright wallpaper. top_bar_capsule
@@ -18,7 +17,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  3 files changed, 87 insertions(+), 2 deletions(-)
 
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/Config.java b/launcher/app/src/main/java/com/gathin/tvhome/Config.java
-index 06600dc..1dbead7 100644
+index 06600dc8..1dbead73 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/Config.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/Config.java
 @@ -144,6 +144,10 @@ final class Config {
@@ -74,7 +73,7 @@ index 06600dc..1dbead7 100644
  
      /**
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
-index 01300e3..d48dd76 100644
+index 01300e38..d48dd768 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
 @@ -31,6 +31,7 @@ import android.graphics.drawable.ColorDrawable;
@@ -165,7 +164,7 @@ index 01300e3..d48dd76 100644
      private void centerCompactHeader() {
          LinearLayout clockRow = (LinearLayout) findViewById(R.id.clock).getParent();
 diff --git a/launcher/app/src/main/res/values/config.xml b/launcher/app/src/main/res/values/config.xml
-index f2ca738..620aa25 100644
+index f2ca7388..620aa25c 100644
 --- a/launcher/app/src/main/res/values/config.xml
 +++ b/launcher/app/src/main/res/values/config.xml
 @@ -498,6 +498,14 @@
@@ -184,5 +183,5 @@ index f2ca738..620aa25 100644
           horizon glow around sunrise and sunset. 0 keeps the plain background (the default); 1 to 100
           sets its opacity. Around 60 reads clearly without hiding a wallpaper. Can also be set with
 -- 
-2.54.0.windows.1
+2.42.0.windows.2
 

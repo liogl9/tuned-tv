@@ -1,8 +1,8 @@
-From 6f4e50cd93b03aa4283b2e0800188153ee158be3 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ignaciopd3 <210892957+ignaciopd3@users.noreply.github.com>
 Date: Tue, 24 Nov 2026 08:22:15 +0100
-Subject: [PATCH 23/26] launch_actions: "activity:.Screen" opens that screen of
- the app (the Fire TV Appstore's store front)
+Subject: [PATCH] launch_actions: "activity:.Screen" opens that screen of the
+ app (the Fire TV Appstore's store front)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
@@ -12,7 +12,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  3 files changed, 31 insertions(+), 2 deletions(-)
 
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/LaunchActions.java b/launcher/app/src/main/java/com/gathin/tvhome/LaunchActions.java
-index 453d294..4daf620 100644
+index 453d294a..4daf620a 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/LaunchActions.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/LaunchActions.java
 @@ -37,8 +37,22 @@ final class LaunchActions {
@@ -40,7 +40,7 @@ index 453d294..4daf620 100644
          Intent i = uri != null ? new Intent(Intent.ACTION_VIEW, Uri.parse(uri)) : new Intent(value);
          return i.setPackage(pkg);
 diff --git a/launcher/app/src/main/res/values/config.xml b/launcher/app/src/main/res/values/config.xml
-index e0ee948..7f9c564 100644
+index c2b5b4bd..b8ca9504 100644
 --- a/launcher/app/src/main/res/values/config.xml
 +++ b/launcher/app/src/main/res/values/config.xml
 @@ -83,7 +83,9 @@
@@ -55,7 +55,7 @@ index e0ee948..7f9c564 100644
      </string-array>
  
 diff --git a/launcher/app/src/test/java/com/gathin/tvhome/LaunchActionsTest.java b/launcher/app/src/test/java/com/gathin/tvhome/LaunchActionsTest.java
-index f27fa79..f1e3a1e 100644
+index f27fa795..f1e3a1ec 100644
 --- a/launcher/app/src/test/java/com/gathin/tvhome/LaunchActionsTest.java
 +++ b/launcher/app/src/test/java/com/gathin/tvhome/LaunchActionsTest.java
 @@ -62,4 +62,17 @@ public class LaunchActionsTest {
@@ -77,5 +77,5 @@ index f27fa79..f1e3a1e 100644
 +    }
  }
 -- 
-2.54.0.windows.1
+2.42.0.windows.2
 

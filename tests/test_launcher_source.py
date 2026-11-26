@@ -30,7 +30,7 @@ def test_fingerprint_follows_patches_and_addons(tmp_path: Path) -> None:
     a = source.Source.load(_profile(tmp_path / "a")).fingerprint(b"clave")
     same = source.Source.load(_profile(tmp_path / "b")).fingerprint(b"clave")
     other_patch = source.Source.load(_profile(tmp_path / "c", patch="parche 2\n")).fingerprint(b"clave")
-    other_addons = source.Source.load(_profile(tmp_path / "d", addons="casa io.x.casa\n")).fingerprint(b"clave")
+    other_addons = source.Source.load(_profile(tmp_path / "d", addons="ra io.x.ra\n")).fingerprint(b"clave")
     other_key = source.Source.load(_profile(tmp_path / "e")).fingerprint(b"otra")
     assert a == same
     assert len({a, other_patch, other_addons, other_key}) == 4
@@ -53,4 +53,4 @@ def test_cache_round_trip(tmp_path: Path) -> None:
     cache.put("f1", {"launcher": built / "launcher.apk", "weather": built / "weather.apk"})
     got = cache.get("f1", ("launcher", "weather"))
     assert got is not None and got["weather"].read_bytes() == b"apk-weather"
-    assert cache.get("f1", ("launcher", "casa")) is None, "si falta un APK, no vale la entrada"
+    assert cache.get("f1", ("launcher", "ra")) is None, "si falta un APK, no vale la entrada"

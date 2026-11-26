@@ -1,8 +1,8 @@
-From b5db3fc20ea0ebc4e4e574301b1fb9e6b7aa6d7b Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ignaciopd3 <210892957+ignaciopd3@users.noreply.github.com>
 Date: Wed, 18 Nov 2026 23:01:58 +0100
-Subject: [PATCH 09/26] VPN pill opens the app whose VPN is up: vpn_app_per_app
- for a per-app VPN
+Subject: [PATCH] VPN pill opens the app whose VPN is up: vpn_app_per_app for a
+ per-app VPN
 
 Android does not tell Home whose VPN is up, only whether it covers Home. A per-app VPN
 (a streaming app's built-in WARP that only carries that app) leaves Home out, so the pill
@@ -18,7 +18,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  5 files changed, 50 insertions(+), 7 deletions(-)
 
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/Config.java b/launcher/app/src/main/java/com/gathin/tvhome/Config.java
-index 1dbead7..58adce1 100644
+index 1dbead73..58adce1a 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/Config.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/Config.java
 @@ -159,6 +159,8 @@ final class Config {
@@ -67,7 +67,7 @@ index 1dbead7..58adce1 100644
  
      /**
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
-index d48dd76..1fcc1aa 100644
+index d48dd768..1fcc1aa3 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
 @@ -233,6 +233,9 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
@@ -133,7 +133,7 @@ index d48dd76..1fcc1aa 100644
              open(i != null ? i : systemIntent(Settings.ACTION_VPN_SETTINGS));
              return;
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/VpnBadge.java b/launcher/app/src/main/java/com/gathin/tvhome/VpnBadge.java
-index be81332..31479ef 100644
+index be813328..31479ef0 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/VpnBadge.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/VpnBadge.java
 @@ -47,6 +47,14 @@ final class VpnBadge extends ReplacementSpan {
@@ -152,7 +152,7 @@ index be81332..31479ef 100644
      static int iconOnlyLock(boolean up) {
          return up ? R.drawable.ic_lock : R.drawable.ic_lock_open;
 diff --git a/launcher/app/src/main/res/values/config.xml b/launcher/app/src/main/res/values/config.xml
-index 620aa25..5d53598 100644
+index 620aa25c..5d535981 100644
 --- a/launcher/app/src/main/res/values/config.xml
 +++ b/launcher/app/src/main/res/values/config.xml
 @@ -299,6 +299,10 @@
@@ -167,7 +167,7 @@ index 620aa25..5d53598 100644
           VPN is up, solid red "VPN off" while none is and vpn_app is installed. Pressing it opens vpn_app (without it,
           the App library, or VPN settings when app_library is off), and the network pill then always opens Wi-Fi
 diff --git a/launcher/app/src/test/java/com/gathin/tvhome/VpnPillTest.java b/launcher/app/src/test/java/com/gathin/tvhome/VpnPillTest.java
-index f657aad..6b81f22 100644
+index f657aad8..6b81f22f 100644
 --- a/launcher/app/src/test/java/com/gathin/tvhome/VpnPillTest.java
 +++ b/launcher/app/src/test/java/com/gathin/tvhome/VpnPillTest.java
 @@ -23,6 +23,17 @@ public class VpnPillTest {
@@ -189,5 +189,5 @@ index f657aad..6b81f22 100644
      public void hiddenWithNoVpnAndNoInstalledVpnApp() {
          assertEquals(VpnBadge.PILL_HIDDEN, VpnBadge.pillState(false, false));
 -- 
-2.54.0.windows.1
+2.42.0.windows.2
 

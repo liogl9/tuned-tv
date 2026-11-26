@@ -1,8 +1,7 @@
-From 78b3695542959bcd0b546cea234d5d3f986d5124 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ignaciopd3 <210892957+ignaciopd3@users.noreply.github.com>
 Date: Wed, 18 Nov 2026 22:21:04 +0100
-Subject: [PATCH 06/26] Dark glass TDT banner (banner_tdt_glass) for the Live
- TV tile
+Subject: [PATCH] Dark glass TDT banner (banner_tdt_glass) for the Live TV tile
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
@@ -12,7 +11,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 
 diff --git a/launcher/app/src/main/res/drawable/banner_tdt_glass.xml b/launcher/app/src/main/res/drawable/banner_tdt_glass.xml
 new file mode 100644
-index 0000000..750745e
+index 00000000..750745e0
 --- /dev/null
 +++ b/launcher/app/src/main/res/drawable/banner_tdt_glass.xml
 @@ -0,0 +1,22 @@
@@ -39,5 +38,5 @@ index 0000000..750745e
 +        android:pathData="M151,75.5H175M163,75.5V107M185.5,75.5H193a14.5,14.5 0,0 1,0 29H185.5zM217,75.5H241M229,75.5V107" />
 +</vector>
 -- 
-2.54.0.windows.1
+2.42.0.windows.2
 

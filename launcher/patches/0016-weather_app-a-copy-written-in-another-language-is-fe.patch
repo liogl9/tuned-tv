@@ -1,8 +1,8 @@
-From 97e5f0fed298aa2f18e856765e10f066e599c0e4 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ignaciopd3 <210892957+ignaciopd3@users.noreply.github.com>
 Date: Tue, 24 Nov 2026 23:26:16 +0100
-Subject: [PATCH 26/26] weather_app: a copy written in another language is
- fetched again
+Subject: [PATCH] weather_app: a copy written in another language is fetched
+ again
 
 The weather row is stored as ready-to-show text, so after the TV's language changed it kept the old language for up
 to half an hour (until the next refresh). The copy now records its language, and one in another language is fetched
@@ -16,7 +16,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  3 files changed, 24 insertions(+), 9 deletions(-)
 
 diff --git a/addons/weather/app/src/main/java/io/github/sumyabazar1/weather/NowProvider.java b/addons/weather/app/src/main/java/io/github/sumyabazar1/weather/NowProvider.java
-index f497ab9..4092cfb 100644
+index f497ab91..4092cfbc 100644
 --- a/addons/weather/app/src/main/java/io/github/sumyabazar1/weather/NowProvider.java
 +++ b/addons/weather/app/src/main/java/io/github/sumyabazar1/weather/NowProvider.java
 @@ -43,7 +43,9 @@ public final class NowProvider extends ContentProvider {
@@ -39,7 +39,7 @@ index f497ab9..4092cfb 100644
                          .putString("summary", res.getString(Forecast.sky(r.code, r.day)) + " · "
                                  + res.getString(R.string.feels_like, Forecast.degrees(r.feelsC, f)))
 diff --git a/addons/weather/app/src/main/java/io/github/sumyabazar1/weather/NowText.java b/addons/weather/app/src/main/java/io/github/sumyabazar1/weather/NowText.java
-index ab7c69a..6500ce9 100644
+index ab7c69a0..6500ce9e 100644
 --- a/addons/weather/app/src/main/java/io/github/sumyabazar1/weather/NowText.java
 +++ b/addons/weather/app/src/main/java/io/github/sumyabazar1/weather/NowText.java
 @@ -27,8 +27,12 @@ final class NowText {
@@ -57,7 +57,7 @@ index ab7c69a..6500ce9 100644
          return stale && (lastTryMs > now || now - lastTryMs >= Forecast.RETRY_MS);
      }
 diff --git a/addons/weather/app/src/test/java/io/github/sumyabazar1/weather/NowTextTest.java b/addons/weather/app/src/test/java/io/github/sumyabazar1/weather/NowTextTest.java
-index ac3981a..27cc367 100644
+index ac3981ac..27cc3672 100644
 --- a/addons/weather/app/src/test/java/io/github/sumyabazar1/weather/NowTextTest.java
 +++ b/addons/weather/app/src/test/java/io/github/sumyabazar1/weather/NowTextTest.java
 @@ -37,27 +37,35 @@ public class NowTextTest {
@@ -104,5 +104,5 @@ index ac3981a..27cc367 100644
      }
  }
 -- 
-2.54.0.windows.1
+2.42.0.windows.2
 

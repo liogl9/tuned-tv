@@ -1,8 +1,7 @@
-From 0eb70e4db6f7e39e4f5e24a9aa2af0eb6ae2994b Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ignaciopd3 <210892957+ignaciopd3@users.noreply.github.com>
 Date: Wed, 18 Nov 2026 23:37:07 +0100
-Subject: [PATCH 10/26] Remote Access: OK twice also switches network debugging
- on
+Subject: [PATCH] Remote Access: OK twice also switches network debugging on
 
 With WRITE_SECURE_SETTINGS already granted for the off button, the same row
 switches adb_enabled back on while it is off, so a session needs no trip
@@ -15,7 +14,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  2 files changed, 19 insertions(+), 11 deletions(-)
 
 diff --git a/addons/remote-access/README.md b/addons/remote-access/README.md
-index e305b89..b9c38b0 100644
+index e305b89e..b9c38b07 100644
 --- a/addons/remote-access/README.md
 +++ b/addons/remote-access/README.md
 @@ -11,19 +11,21 @@ glow. On any other Android TV home it is an ordinary app.
@@ -44,7 +43,7 @@ index e305b89..b9c38b0 100644
  It reads `adb_enabled`, `adb_wifi_enabled` and the `service.adb.tcp.port` property, the same values the TV's
  settings show. Package visibility is limited to `com.tailscale.ipn`. No internet permission: nothing leaves the
 diff --git a/addons/remote-access/app/src/main/java/io/github/maxhayim/remoteaccess/MainActivity.java b/addons/remote-access/app/src/main/java/io/github/maxhayim/remoteaccess/MainActivity.java
-index 749c146..e0f631a 100644
+index 749c146e..e0f631a9 100644
 --- a/addons/remote-access/app/src/main/java/io/github/maxhayim/remoteaccess/MainActivity.java
 +++ b/addons/remote-access/app/src/main/java/io/github/maxhayim/remoteaccess/MainActivity.java
 @@ -24,7 +24,7 @@ import java.net.Inet4Address;
@@ -105,5 +104,5 @@ index 749c146..e0f631a 100644
              open(new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));
          }
 -- 
-2.54.0.windows.1
+2.42.0.windows.2
 

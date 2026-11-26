@@ -1,4 +1,4 @@
-Patches 0018 and 0019 (stock_home_redirect on Fire OS) follow techniques from dumbtv (https://github.com/humblemuzzu/dumbtv,
+Patches 0012 and 0013 (stock_home_redirect on Fire OS) follow techniques from dumbtv (https://github.com/humblemuzzu/dumbtv,
 MIT licence): the home launch through an exact alarm under an accessibility overlay, `min_futurity=0`, and reading the
 activity in front from UsageStats. No dumbtv code is copied.
 

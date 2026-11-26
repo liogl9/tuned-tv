@@ -1,8 +1,7 @@
-From 7b0bac76bcbbf29a1be2608bdbdc298a01c6d07e Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ignaciopd3 <210892957+ignaciopd3@users.noreply.github.com>
 Date: Wed, 18 Nov 2026 22:43:25 +0100
-Subject: [PATCH 08/26] Clock: pull a block that grows after placement back on
- screen
+Subject: [PATCH] Clock: pull a block that grows after placement back on screen
 
 The weather line arrives after placeClock and grew the block downwards, so a clock placed
 low showed its last line cut off until the next minute's move.
@@ -15,7 +14,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  create mode 100644 launcher/app/src/test/java/com/gathin/tvhome/ClockSceneTest.java
 
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/ClockScene.java b/launcher/app/src/main/java/com/gathin/tvhome/ClockScene.java
-index d8b18de..d863fd9 100644
+index d8b18de1..d863fd9d 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/ClockScene.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/ClockScene.java
 @@ -79,6 +79,14 @@ final class ClockScene {
@@ -47,7 +46,7 @@ index d8b18de..d863fd9 100644
          View parent = (View) content.getParent();
 diff --git a/launcher/app/src/test/java/com/gathin/tvhome/ClockSceneTest.java b/launcher/app/src/test/java/com/gathin/tvhome/ClockSceneTest.java
 new file mode 100644
-index 0000000..f7f8fc4
+index 00000000..f7f8fc4f
 --- /dev/null
 +++ b/launcher/app/src/test/java/com/gathin/tvhome/ClockSceneTest.java
 @@ -0,0 +1,23 @@
@@ -75,5 +74,5 @@ index 0000000..f7f8fc4
 +    }
 +}
 -- 
-2.54.0.windows.1
+2.42.0.windows.2
 

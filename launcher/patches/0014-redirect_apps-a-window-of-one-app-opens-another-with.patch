@@ -1,8 +1,8 @@
-From 82f542117d52d38e5ebbcbf27d773a3fad694c2c Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ignaciopd3 <210892957+ignaciopd3@users.noreply.github.com>
 Date: Tue, 24 Nov 2026 07:49:58 +0100
-Subject: [PATCH 22/26] redirect_apps: a window of one app opens another, with
- Home underneath (Fire OS's TV button opens Live TV itself)
+Subject: [PATCH] redirect_apps: a window of one app opens another, with Home
+ underneath (Fire OS's TV button opens Live TV itself)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
@@ -13,10 +13,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  4 files changed, 76 insertions(+), 3 deletions(-)
 
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/Config.java b/launcher/app/src/main/java/com/gathin/tvhome/Config.java
-index 96baffd..52db3c4 100644
+index fc8ce1fd..817d9696 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/Config.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/Config.java
-@@ -204,6 +204,8 @@ final class Config {
+@@ -202,6 +202,8 @@ final class Config {
      final boolean homeIgnoreChannelKeys;
      /** Stock launcher whose home screen is sent back here if the firmware revives it (config.xml stock_home_redirect). */
      final String stockHomeRedirect;
@@ -25,18 +25,18 @@ index 96baffd..52db3c4 100644
      /** A Live TV window the firmware opens by itself at power-on is sent back to Home (power_on_home). */
      final boolean powerOnHome;
      /** Every Home press opens this launcher, a held one too, instead of Android's long-press action (home_long_press_home). */
-@@ -317,7 +319,9 @@ final class Config {
+@@ -315,7 +317,9 @@ final class Config {
                     Map<String, Set<String>> wallpaperMoods, boolean gamepadPassthrough, boolean consumeVolumeKeys, boolean volumePausesFilter, boolean homeIgnoreChannelKeys, boolean powerOnHome, boolean homeLongPressHome, boolean wifiStatusWarnings, List<String> topBarApps, boolean showGreeting, boolean headerWhite, boolean clockWallpaper, int clockWallpaperDim, boolean clockGlow, String glassStyle, boolean singleRow, boolean dockBandAll, boolean lunarDate, int lunarUtcOffset, boolean dateBelowClock, boolean vpnPill, String locale, boolean powerOnHomeAlways, boolean inputsConnectedOnly, boolean inputsCecStateOnly,
                     int openOnStartNetworkWait, boolean openOnStartOnWake, boolean iconOnlyVpn, String clockFormat, boolean backOpensClock, boolean glowSnap,
                     boolean settingsKeyClearTask, String weatherApp, boolean adbWarning,
--                   boolean headerCapsule, boolean topBarCapsule, String vpnAppPerApp, String casaRow, boolean dateOnTop) {
-+                   boolean headerCapsule, boolean topBarCapsule, String vpnAppPerApp, String casaRow, boolean dateOnTop,
+-                   boolean headerCapsule, boolean topBarCapsule, String vpnAppPerApp, boolean dateOnTop) {
++                   boolean headerCapsule, boolean topBarCapsule, String vpnAppPerApp, boolean dateOnTop,
 +                   List<String> redirectApps) {
 +        this.redirectApps = Collections.unmodifiableList(redirectApps);
-         this.casaRow = casaRow;
          this.dateOnTop = dateOnTop;
          this.weatherApp = weatherApp;
-@@ -543,6 +547,7 @@ final class Config {
+         this.vpnAppPerApp = vpnAppPerApp;
+@@ -539,6 +543,7 @@ final class Config {
          boolean handleViewInputs = res.getBoolean(R.bool.handle_view_inputs);
          List<String> appKeys = new ArrayList<>(Arrays.asList(res.getStringArray(R.array.app_keys)));
          String stockHomeRedirect = res.getString(R.string.stock_home_redirect).trim();
@@ -44,7 +44,7 @@ index 96baffd..52db3c4 100644
          boolean cinematic = res.getBoolean(R.bool.cinematic_home);
          boolean ambientGlow = res.getBoolean(R.bool.ambient_glow);
          boolean appGlow = res.getBoolean(R.bool.app_glow);
-@@ -667,6 +672,7 @@ final class Config {
+@@ -662,6 +667,7 @@ final class Config {
              handleViewInputs = bool(json, "handle_view_inputs", handleViewInputs);
              appKeys = stringList(json, "app_keys", appKeys);
              stockHomeRedirect = string(json, "stock_home_redirect", stockHomeRedirect);
@@ -52,18 +52,18 @@ index 96baffd..52db3c4 100644
              cinematic = bool(json, "cinematic_home", cinematic);
              ambientGlow = bool(json, "ambient_glow", ambientGlow);
              appGlow = bool(json, "app_glow", appGlow);
-@@ -771,7 +777,8 @@ final class Config {
+@@ -766,7 +772,8 @@ final class Config {
                  Math.max(0, Math.min(90, clockWallpaperDim)), clockGlow, glassStyle, singleRow && dockRow, dockBandAll, lunar, lunarOffset,
                  dateBelowClock, vpnPill, locale, powerOnHomeAlways, inputsConnectedOnly, inputsCecStateOnly,
                  Math.max(0, Math.min(600, openOnStartNetworkWait)), openOnStartOnWake, iconOnlyVpn, clockFormat, backOpensClock, glowSnap,
--                settingsKeyClearTask, weatherApp, adbWarning, headerCapsule, topBarCapsule, vpnPerApp, casaRow, dateOnTop);
-+                settingsKeyClearTask, weatherApp, adbWarning, headerCapsule, topBarCapsule, vpnPerApp, casaRow, dateOnTop,
+-                settingsKeyClearTask, weatherApp, adbWarning, headerCapsule, topBarCapsule, vpnPerApp, dateOnTop);
++                settingsKeyClearTask, weatherApp, adbWarning, headerCapsule, topBarCapsule, vpnPerApp, dateOnTop,
 +                redirectApps);
      }
  
      /**
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java b/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
-index 4195a33..80b7342 100644
+index 4195a337..80b73421 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
 @@ -32,7 +32,9 @@ import android.view.accessibility.AccessibilityEvent;
@@ -145,7 +145,7 @@ index 4195a33..80b7342 100644
  
      /** System UI, a system dialog or this app's own non-activity window (the cover): the app in front stays. */
 diff --git a/launcher/app/src/main/res/values/config.xml b/launcher/app/src/main/res/values/config.xml
-index 46dfe77..e0ee948 100644
+index 6e123094..c2b5b4bd 100644
 --- a/launcher/app/src/main/res/values/config.xml
 +++ b/launcher/app/src/main/res/values/config.xml
 @@ -253,6 +253,15 @@
@@ -165,7 +165,7 @@ index 46dfe77..e0ee948 100644
           to change it (Changhong / Homwee boards start com.mediatek.wwtv.tvcenter from its own boot receiver, which
           adb cannot disable on Android 14). While nobody has pressed a key yet after boot or after the screen turns
 diff --git a/launcher/app/src/test/java/com/gathin/tvhome/HomeKeyServiceTest.java b/launcher/app/src/test/java/com/gathin/tvhome/HomeKeyServiceTest.java
-index c1acb3e..64833b2 100644
+index c1acb3e0..64833b28 100644
 --- a/launcher/app/src/test/java/com/gathin/tvhome/HomeKeyServiceTest.java
 +++ b/launcher/app/src/test/java/com/gathin/tvhome/HomeKeyServiceTest.java
 @@ -1,6 +1,11 @@
@@ -198,5 +198,5 @@ index c1acb3e..64833b2 100644
 +    }
  }
 -- 
-2.54.0.windows.1
+2.42.0.windows.2
 

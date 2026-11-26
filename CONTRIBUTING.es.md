@@ -140,18 +140,6 @@ uv run python -m tvopt.core.privacy
   `git format-patch` a `launcher/patches/`, manteniendo la numeración. Lo que no sea propio de Tuned TV, mándalo también
   a cleanyourtv.
 
-## Domótica y el timbre
-
-La parte de Home Assistant de Casa ([guía](docs/guides/home-assistant.es.md)) es experimental: aún no ha visto un
-timbre de verdad. Lo que más ayuda:
-
-- **Un informe de prueba** en una issue: el timbre o la cámara (marca, modelo), la cerradura o el telefonillo, tu
-  versión de Home Assistant, la tele y qué funcionó (la ventana, el vídeo, el sonido, abrir). Tapa direcciones y tokens.
-- **Código**, como en los complementos: Java en un clon de cleanyourtv (`addons/casa`), una prueba de JVM para cada
-  pieza que no necesita pantalla (`./gradlew testReleaseUnitTest`) y después `git format-patch` a `launcher/patches/`.
-  Las pruebas simulan Home Assistant (`FakeWsServer`), así que nadie necesita un timbre para cambiar la lógica.
-- **El aspecto de la ventana** se elige antes en una maqueta; `TimbreCard` es la única clase que sabe su forma.
-
 ## Traducciones
 
 Todo lo que sale en la tele sigue el idioma de la tele. El inglés es el idioma por defecto y el español está
@@ -159,10 +147,8 @@ completo; cualquier otro idioma sale en inglés hasta que alguien lo traduzca.
 
 - **Los textos de Tuned TV en el launcher** están en su `strings.xml` (`values/` en inglés, `values-es/` en español),
   que añaden los parches de `launcher/patches/`.
-- **El complemento Casa** tiene sus textos en `addons/casa/app/src/main/res/values*/strings.xml`.
 - **Para añadir un idioma**, crea `values-<código>/strings.xml` (por ejemplo `values-fr/`) con los mismos nombres, haz
-  commit en un clon de cleanyourtv y exporta el parche. Las pruebas de Casa comprueban que cada idioma tiene todos
-  los textos con los mismos huecos.
+  commit en un clon de cleanyourtv y exporta el parche.
 - Las traducciones no cuestan nada al usar la tele: Android elige el idioma una vez, al abrir la app.
 - **La herramienta del ordenador** escribe sus mensajes en español dentro de `tr()` y guarda el inglés en
   `tvopt/core/i18n_en.py`. Un mensaje nuevo necesita su línea en inglés; `tests/test_i18n.py` falla si falta, y también

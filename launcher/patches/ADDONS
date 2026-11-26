@@ -2,4 +2,3 @@
 # A cada uno se le concede APP_AUTO_START (el firmware de TCL no deja arrancar en segundo plano a las apps instaladas).
 weather io.github.sumyabazar1.weather
 remote-access io.github.maxhayim.remoteaccess
-casa io.github.ignaciopd3.casa

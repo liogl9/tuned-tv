@@ -1,8 +1,8 @@
-From 64ca1c32b415cb681a045c2f7102d58f1ee61236 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ignaciopd3 <210892957+ignaciopd3@users.noreply.github.com>
 Date: Wed, 18 Nov 2026 22:34:31 +0100
-Subject: [PATCH 07/26] Weather under Home's idle clock too (ClockActivity),
- sharing the screensaver's line
+Subject: [PATCH] Weather under Home's idle clock too (ClockActivity), sharing
+ the screensaver's line
 
 home_idle_clock_minutes opens ClockActivity, which used the same dream_clock layout but
 never filled its weather line; only ClockDream did.
@@ -16,7 +16,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  4 files changed, 43 insertions(+), 12 deletions(-)
 
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/ClockActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/ClockActivity.java
-index c4c47d1..fd2d8e0 100644
+index c4c47d1b..fd2d8e0f 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/ClockActivity.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/ClockActivity.java
 @@ -2,6 +2,8 @@ package com.gathin.tvhome;
@@ -76,7 +76,7 @@ index c4c47d1..fd2d8e0 100644
      public boolean dispatchKeyEvent(KeyEvent event) {
          // The key that wakes the clock should not also act on Home, so it is consumed here.
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/ClockDream.java b/launcher/app/src/main/java/com/gathin/tvhome/ClockDream.java
-index b6ccc18..e7c91a2 100644
+index b6ccc18a..e7c91a2f 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/ClockDream.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/ClockDream.java
 @@ -3,8 +3,6 @@ package com.gathin.tvhome;
@@ -106,7 +106,7 @@ index b6ccc18..e7c91a2 100644
      }
  }
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/WeatherNow.java b/launcher/app/src/main/java/com/gathin/tvhome/WeatherNow.java
-index 81790bd..e475244 100644
+index 81790bda..e475244b 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/WeatherNow.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/WeatherNow.java
 @@ -5,6 +5,8 @@ import android.database.ContentObserver;
@@ -142,7 +142,7 @@ index 81790bd..e475244 100644
      static Now fromRow(Object[] r) {
          if (r == null || !(r[0] instanceof String) || ((String) r[0]).trim().isEmpty()) return null;
 diff --git a/launcher/app/src/test/java/com/gathin/tvhome/WeatherNowTest.java b/launcher/app/src/test/java/com/gathin/tvhome/WeatherNowTest.java
-index 858fe89..0443323 100644
+index 858fe890..0443323a 100644
 --- a/launcher/app/src/test/java/com/gathin/tvhome/WeatherNowTest.java
 +++ b/launcher/app/src/test/java/com/gathin/tvhome/WeatherNowTest.java
 @@ -35,6 +35,13 @@ public class WeatherNowTest {
@@ -160,5 +160,5 @@ index 858fe89..0443323 100644
      public void iconsFollowTheWmoCode() {
          assertEquals(R.drawable.ic_weather_sun, WeatherNow.icon(0, true));
 -- 
-2.54.0.windows.1
+2.42.0.windows.2
 

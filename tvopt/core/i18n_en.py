@@ -305,63 +305,7 @@ Files: `before/` (full state, read only) · `audit/wifi.txt` · `audit/packages.
     "archivo que no se comparte": "file that is never shared",
     "correo": "e-mail",
     "IP privada": "private IP",
-    # ---- tools/casa_probe.py
-    "; olvidado: {roles}": "; forgotten: {roles}",
-    "Enviado a Casa: {roles}{forgotten}; avisos encima de todo permitidos": (
-        "Sent to Casa: {roles}{forgotten}; alerts over everything allowed"
-    ),
-    "QR listo: {path}": "QR ready: {path}",
-    "No se escaneó el QR en 3 minutos.": "The QR code was not scanned within 3 minutes.",
-    "Escuchando {seconds} s desde {time}": "Listening for {seconds} s from {time}",
-    "Me niego a guardar datos de la cuenta dentro del repo: {path}": (
-        "Refusing to save account data inside the repo: {path}"
-    ),
     "Indica la tele con la variable TV_SERIAL (ip:puerto)": "Name the TV with the TV_SERIAL variable (ip:port)",
-    "La tele no aceptó la orden: {detail}": "The TV did not accept the command: {detail}",
-    "Tuya no dio el QR: {detail}": "Tuya did not give a QR code: {detail}",
-    "No hay ningún aparato llamado «{name}»": 'No device called "{name}"',
-    "Falta su clave local o su IP en casa: ejecuta devices y scan antes": (
-        "Its local key or home IP is missing: run devices and scan first"
-    ),
-    "El aparato no respondió en local (¿versión de protocolo o clave?)": (
-        "The device did not answer locally (protocol version or key?)"
-    ),
-    "Falta «{name}» con clave, IP y versión: ejecuta devices y scan antes": (
-        '"{name}" with key, IP and version is missing: run devices and scan first'
-    ),
-    "Sesión guardada.": "Session saved.",
-    "Sesión de la tele enviada a Casa.": "The TV's session was sent to Casa.",
-    "encendido": "on",
-    "apagado": "off",
-    """Uso:
-  casa_probe.py login <código>   código de usuario de Smart Life (Yo > Ajustes > Cuenta y seguridad); deja qr.png
-                                 y espera hasta 3 min a que se escanee con la app
-  casa_probe.py devices          lista los aparatos y los guarda en aparatos.json
-  casa_probe.py scan             busca los aparatos en la red de casa: IP local y versión del protocolo LAN
-  casa_probe.py listen [seg]     muestra lo que llega por MQTT (puerta, gas, enchufes) durante seg (120)
-  casa_probe.py toggle <nombre>  enciende o apaga en local un enchufe, por su nombre en la app
-  casa_probe.py push             pasa a la tele (complemento Casa, por ADB) los aparatos de roles.json y le da permiso
-                                 para mostrar avisos encima de todo; entorno ADB y TV_SERIAL como run.py
-  casa_probe.py tv-login <código> abre una sesión de la nube solo para la tele (QR nuevo) y se la pasa; el PC no la
-                                 guarda
-
-roles.json (en CASA_DIR, fuera del repo): papel en Casa → nombre en Smart Life, p. ej.
-  {"luz": "Luz Salón", "calefactor": "Calefactor", "gas": "Gas sensor", "clima": "…", "puerta": "…"}
-""": """Usage:
-  casa_probe.py login <code>     Smart Life user code (Me > Settings > Account and Security); leaves qr.png
-                                 and waits up to 3 min for the app to scan it
-  casa_probe.py devices          lists the devices and saves them in aparatos.json
-  casa_probe.py scan             finds the devices on the home network: local IP and LAN protocol version
-  casa_probe.py listen [sec]     shows what arrives over MQTT (door, gas, plugs) for sec seconds (120)
-  casa_probe.py toggle <name>    switches a plug on or off locally, by its name in the app
-  casa_probe.py push             sends the devices in roles.json to the TV (Casa add-on, over ADB) and lets it
-                                 show alerts over everything; ADB and TV_SERIAL environment as in run.py
-  casa_probe.py tv-login <code>  opens a cloud session for the TV only (new QR code) and hands it over; the PC
-                                 does not keep it
-
-roles.json (in CASA_DIR, outside the repo): role in Casa → name in Smart Life, e.g.
-  {"luz": "Living room light", "calefactor": "Heater", "gas": "Gas sensor", "clima": "…", "puerta": "…"}
-""",
     # ---- tools/tcl_channels.py
     "No encuentro el cursor en el editor de canales": "Cannot find the cursor in the channel editor",
     "{channels} canales leídos · {swaps} intercambios pendientes": "{channels} channels read · {swaps} swaps pending",
@@ -388,55 +332,6 @@ Entorno: ADB (ruta a adb), TV_SERIAL (ip:puerto).
   not touched.
 Environment: ADB (path to adb), TV_SERIAL (ip:port).
 """,
-    # ---- Casa con Home Assistant (run.py casa)
-    "Casa con Home Assistant: conectar, descubrir, enviar y probar el timbre": (
-        "Casa with Home Assistant: connect, discover, send and test the doorbell"
-    ),
-    "ACCIÓN": "ACTION",
-    "conectar, descubrir, enviar o probar": "connect, discover, send or test",
-    "Dirección de Home Assistant (p. ej. http://192.168.1.10:8123): ": (
-        "Home Assistant address (e.g. http://192.168.1.10:8123): "
-    ),
-    "Token de larga duración (no se ve al escribirlo): ": "Long-lived access token (hidden as you type): ",
-    "Conectado a Home Assistant {version}; guardado en {path}": (
-        "Connected to Home Assistant {version}; saved in {path}"
-    ),
-    "Ya tenías papeles: la propuesta va aparte, en {path}; pasa a ha.json lo que quieras": (
-        "You already had roles: the proposal is saved apart, in {path}; copy what you want into ha.json"
-    ),
-    "Propuesta guardada en {path}:": "Proposal saved in {path}:",
-    "Revísala antes de enviarla: quita lo que no quieras y mira qué abre cada timbre": (
-        "Check it before sending it: remove what you don't want and look at what each doorbell opens"
-    ),
-    "conectada": "connected",
-    "aún sin conectar (la tele tiene que llegar a la dirección)": "not connected yet (the TV must reach the address)",
-    "Casa tiene la configuración ({doorbells} timbres); Home Assistant: {linked}": (
-        "Casa has the configuration ({doorbells} doorbells); Home Assistant: {linked}"
-    ),
-    "Timbre simulado en la tele: debería salir el aviso (Atrás lo cierra)": (
-        "Test ring sent to the TV: the doorbell card should show (Back closes it)"
-    ),
-    "La dirección de Home Assistant es la raíz, p. ej. http://192.168.1.10:8123 (no {url})": (
-        "Home Assistant's address is the server's root, e.g. http://192.168.1.10:8123 (not {url})"
-    ),
-    "Home Assistant rechazó el token: crea uno nuevo en tu perfil, Seguridad": (
-        "Home Assistant refused the token: create a new one in your profile, Security"
-    ),
-    "Home Assistant respondió {code} a {path}": "Home Assistant answered {code} to {path}",
-    "No llego a Home Assistant en {url}: {detail}": "Can't reach Home Assistant at {url}: {detail}",
-    "  {role}: {entity} ({name})": "  {role}: {entity} ({name})",
-    "llamada {entity}": "ring {entity}",
-    "movimiento {entity}": "motion {entity}",
-    "cámara {entity}": "camera {entity}",
-    "abre {entity}": "opens {entity}",
-    "  timbre «{name}»: {parts}": '  doorbell "{name}": {parts}',
-    "Falta conectar con Home Assistant: run.py casa conectar": "Connect to Home Assistant first: run.py home connect",
-    "No hay nada que enviar: run.py casa descubrir propone los papeles": (
-        "Nothing to send: run.py home discover proposes the roles"
-    ),
-    "Casa no aceptó la configuración (¿Casa instalada y al día?): {detail}": (
-        "Casa did not take the configuration (is Casa installed and up to date?): {detail}"
-    ),
 }
 
 # Los textos propios de argparse, en español (en inglés salen tal cual).
