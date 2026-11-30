@@ -51,6 +51,25 @@ def is_home(resumed: str, homes: tuple[str, ...]) -> bool:
     return any(f" {pkg}/" in resumed for pkg in homes)
 
 
+def home_package(resolved: str) -> str:
+    """El paquete de la última línea de `cmd package resolve-activity --brief` («paquete/actividad»), o «»."""
+    lines = [line.strip() for line in resolved.splitlines() if line.strip()]
+    last = lines[-1] if lines else ""
+    return last.split("/", 1)[0] if "/" in last else ""
+
+
+def current_home(adb: Adb) -> str:
+    """El inicio que responde ahora a HOME (p. ej. el de Google TV antes de pasarle el inicio al launcher), o «»."""
+    try:
+        out = adb.shell(
+            "cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME",
+            timeout=30,
+        )
+    except AdbError:
+        return ""
+    return home_package(out)
+
+
 def home_front(adb: Adb, homes: tuple[str, ...] = (LAUNCHER,)) -> bool:
     try:
         # mResumedActivity en Android TV; Fire OS 7 solo escribe «ResumedActivity:».

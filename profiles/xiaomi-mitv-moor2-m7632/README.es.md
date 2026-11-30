@@ -13,9 +13,25 @@ cleanyourtv, probado en cinco teles (MOOR2, MOOR4 y MOOR6) con este mismo firmwa
 
 - **`packages.remove`:** la telemetría de Xiaomi, la fila de anuncios y las filas de contenido de PatchWall, la demo
   de tienda y el relleno.
-- **`packages.caution`** (solo con `--include-caution`): el actualizador de apps de Xiaomi, Mi Cast y Miracast, y
-  apps preinstaladas que el dueño puede usar.
-- **`settings.conf`:** animaciones a la mitad y sin escaneos de wifi en segundo plano.
+- **`packages.caution`** (solo con `--include-caution`): el actualizador de apps de Xiaomi, Mi Cast y Miracast,
+  apps preinstaladas sin uso, la voz (`katniss` y el Asistente: sin búsqueda por voz ni dictado) y, con el launcher
+  limpio, el inicio de Google TV.
+- **`settings.conf`:** animaciones a la mitad, sin escaneos de wifi en segundo plano, DNS privado de ControlD (p2,
+  anuncios y rastreadores) y el reloj del launcher como salvapantallas.
+- **Launcher limpio** (`run.py launcher`, `launcher/config.json`): sustituye al inicio de Google TV (`launcherx`,
+  deshabilitado junto con `setupwraith` desde `packages.caution`). Una fila con TV, Netflix, Prime Video, Disney+, Max,
+  Crunchyroll, YouTube y Steam Link, y el tiempo y la hora arriba. Se pierden las recomendaciones de Google TV y su
+  fila «Seguir viendo», que en este modelo no está en el proveedor local.
+- **`remap.conf`:** los ayudantes del mando del launcher (`HomeKeyService` e `InputKeyService`). Probado con el mando:
+  Inicio, Ajustes, Input, YouTube (190) y Netflix funcionan.
+
+## Volver al inicio de Google TV
+
+```bash
+uv run run.py motor --profile xiaomi-mitv-moor2-m7632 --action rollback --from 20261127-183621   # el run que deshabilitó launcherx
+```
+
+Vuelve a habilitar `launcherx` y `setupwraith`. Hazlo también antes de un restablecimiento de fábrica.
 
 ## Rarezas de este modelo
 
@@ -24,7 +40,10 @@ cleanyourtv, probado en cinco teles (MOOR2, MOOR4 y MOOR6) con este mismo firmwa
   paquete deshabilitado lo vuelve a activar. Deshabilítalo también (`packages.caution`) o lanza `--action debloat`
   otra vez.
 - **El asistente de configuración reclama el inicio:** con un launcher de terceros hay que deshabilitar
-  `com.google.android.tungsten.setupwraith`, pero en esta tele es dueño de redes wifi guardadas. Antes hay que olvidar
-  esa red y volver a unirse a ella.
+  `com.google.android.tungsten.setupwraith`. En esta tele era dueño de una red oculta guardada en el primer arranque,
+  sin usar; se olvidó antes (`cmd wifi forget-network`) y la wifi en uso siguió sin cortes.
 - **Botones del mando:** Ajustes, Input y el botón Xiaomi TV van a `com.xiaomi.android.tvsetup.partnercustomizer`;
-  YouTube (`KEYCODE_BUTTON_3`, 190) solo va a launcherx.
+  YouTube (`KEYCODE_BUTTON_3`, 190) solo va a launcherx. Sin launcherx, los atienden los ayudantes del launcher.
+- **Volumen mantenido:** con los ayudantes filtrando teclas subía de uno en uno, y ellos no ven las teclas de volumen
+  (`consume_volume_keys` no sirve). Con `volume_pauses_filter` la primera pulsación mueve un paso y, en los 4 s
+  siguientes, mantener repite con normalidad; en ese rato los botones remapeados no responden.

@@ -126,7 +126,10 @@ def launcher(profile_id: str, build_only: bool, force: bool) -> int:
         adb.connect()
         wanted = {pkg: apks[name] for name, pkg in src.addons}
         wanted[device.LAUNCHER] = apks["launcher"]
-        homes = (device.LAUNCHER, stock) if stock else (device.LAUNCHER,)
+        # Mientras HOME sea de otro (el inicio de Google TV antes de pasárselo al launcher), ese también vale como
+        # inicio delante, y tras instalar se abre el launcher por su nombre en lugar de por HOME.
+        other = stock or device.current_home(adb)
+        homes = (device.LAUNCHER, other) if other and other != device.LAUNCHER else (device.LAUNCHER,)
         device.install(adb, wanted, {pkg for _name, pkg in src.addons}, log, force=force, homes=homes)
         theme.apply(adb, launcher_dir, cyt, log, force=force, shared=SHARED_LAUNCHER)
         if theme.config(launcher_dir).get("restore_key_services") is True:

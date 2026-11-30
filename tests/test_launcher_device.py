@@ -37,6 +37,23 @@ def test_hash_script_is_one_batch() -> None:
     assert "pm path io.a" in sections["h0"] and "sha256sum" in sections["h0"]
 
 
+@pytest.mark.parametrize(
+    ("resolved", "expected"),
+    [
+        (
+            "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false\n"
+            "com.google.android.apps.tv.launcherx/.home.HomeActivity\n",
+            "com.google.android.apps.tv.launcherx",
+        ),
+        ("com.gathin.tvhome/.MainActivity", "com.gathin.tvhome"),
+        ("No activity found", ""),
+        ("", ""),
+    ],
+)
+def test_reads_the_current_home_package(resolved: str, expected: str) -> None:
+    assert device.home_package(resolved) == expected
+
+
 def test_home_is_ours_or_the_stock_one_given() -> None:
     ours = "  mResumedActivity: ActivityRecord{1 u0 com.gathin.tvhome/.MainActivity t5}"
     amazon = "  mResumedActivity: ActivityRecord{2 u0 com.amazon.tv.launcher/.ui.HomeActivity_vNext t1}"

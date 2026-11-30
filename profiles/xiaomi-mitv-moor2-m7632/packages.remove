@@ -30,3 +30,7 @@ com.mitv.toolhouse                      # utilidades de Xiaomi sin uso
 com.xiaomi.mitv.manualhelp              # manual en pantalla
 com.xiaomo.tv.milegal                   # avisos legales
 android.autoinstalls.config.xiaomi.amelie   # configuración que instala apps de partners sin preguntar
+
+# Apps instaladas por el dueño que ya no usa (2026-11-27). No son del sistema: desinstalar las borra del todo, y el
+# rollback (install-existing) puede no traerlas de vuelta; se reinstalan desde Google Play.
+com.spotify.tv.android uninstall        # Spotify: sin uso; se quedaba en segundo plano (~34 MB)
