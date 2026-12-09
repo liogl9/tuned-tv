@@ -47,3 +47,7 @@ Vuelve a habilitar `launcherx` y `setupwraith`. Hazlo también antes de un resta
 - **Volumen mantenido:** con los ayudantes filtrando teclas subía de uno en uno, y ellos no ven las teclas de volumen
   (`consume_volume_keys` no sirve). Con `volume_pauses_filter` la primera pulsación mueve un paso y, en los 4 s
   siguientes, mantener repite con normalidad; en ese rato los botones remapeados no responden.
+- **Mandos de juego:** con los ayudantes filtrando teclas, Steam Link daba por conectados dos mandos de PlayStation
+  pero no hacía caso de sus botones. Con `gamepad_passthrough` los ayudantes dejan de filtrar mientras hay un mando
+  de juego conectado (probado con los dos mandos); Ajustes, Input y YouTube del mando de la tele no hacen nada hasta
+  apagar los mandos.

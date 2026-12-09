@@ -45,3 +45,7 @@ It re-enables `launcherx` and `setupwraith`. Do it before a factory reset too.
 - **Held volume:** with the helpers filtering keys it stepped once per press, and they never see the volume keys
   (`consume_volume_keys` does not help). With `volume_pauses_filter` the first press moves one step and, for the next
   4 s, holding repeats as usual; the remapped buttons do not answer during that time.
+- **Game controllers:** with the helpers filtering keys, Steam Link showed two PlayStation controllers as connected
+  but ignored their buttons. With `gamepad_passthrough` the helpers stop filtering while a game controller is
+  connected (tested with both controllers); Settings, Input and YouTube on the remote do nothing until the
+  controllers are switched off.

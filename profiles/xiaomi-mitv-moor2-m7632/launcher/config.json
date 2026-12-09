@@ -40,6 +40,7 @@
   "dock_band_all": true,
   "inputs_connected_only": true,
   "volume_pauses_filter": true,
+  "gamepad_passthrough": true,
   "background_color": "#05070C",
   "wallpaper": true,
   "wallpaper_rotation_minutes": 30,
