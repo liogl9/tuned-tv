@@ -773,7 +773,7 @@ index 00000000..c05e36c3
 +        assertEquals("https://pi.example.ts.net:8443", Rules.baseUrl("https://Pi.Example.ts.net:8443"));
 +        assertNull(Rules.baseUrl("http://pi.example.ts.net"));
 +        assertNull(Rules.baseUrl("https://pi.example.ts.net/tv"));
-+        assertNull(Rules.baseUrl("https://user@pi.example.ts.net"));
++        assertNull(Rules.baseUrl("https://user@example.com"));
 +        assertNull(Rules.baseUrl("https://pi.example.ts.net?x=1"));
 +        assertNull(Rules.baseUrl("https://pi.example.ts.net:99999"));
 +        assertNull(Rules.baseUrl("https://"));

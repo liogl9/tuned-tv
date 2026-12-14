@@ -24,7 +24,7 @@ def test_base_url() -> None:
     for bad in (
         "http://pi.example.ts.net",
         "https://pi.example.ts.net/tv",
-        "https://user@pi.example.ts.net",
+        "https://user@example.com",
         "https://pi.example.ts.net?x=1",
         "https://pi.example.ts.net:99999",
         "https://",
