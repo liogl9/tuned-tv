@@ -21,6 +21,8 @@ on five TVs (MOOR2, MOOR4, MOOR6) with this same firmware.
   together with `setupwraith` from `packages.caution`). One row with TV, Netflix, Prime Video, Disney+, Max,
   Crunchyroll, YouTube and Steam Link, with the weather and time on top. Google TV's recommendations and its Continue
   watching row go; on this model that row is not in the local provider.
+- **This week's training** (`training_app`): the strip of seven days from garmin-coach under the clock; the Training
+  tile in the App library opens the whole week. Set it up with `run.py training --profile xiaomi-mitv-moor2-m7632`.
 - **`remap.conf`:** the launcher's remote helpers (`HomeKeyService` and `InputKeyService`). Tested with the remote:
   Home, Settings, Input, YouTube (190) and Netflix work.
 

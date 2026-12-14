@@ -22,6 +22,9 @@ cleanyourtv, probado en cinco teles (MOOR2, MOOR4 y MOOR6) con este mismo firmwa
   deshabilitado junto con `setupwraith` desde `packages.caution`). Una fila con TV, Netflix, Prime Video, Disney+, Max,
   Crunchyroll, YouTube y Steam Link, y el tiempo y la hora arriba. Se pierden las recomendaciones de Google TV y su
   fila «Seguir viendo», que en este modelo no está en el proveedor local.
+- **Los entrenos de la semana** (`training_app`): la tira de siete días de garmin-coach bajo el reloj; el icono
+  Entrenos de la biblioteca de apps abre la semana entera. Se configura con
+  `run.py training --perfil xiaomi-mitv-moor2-m7632`.
 - **`remap.conf`:** los ayudantes del mando del launcher (`HomeKeyService` e `InputKeyService`). Probado con el mando:
   Inicio, Ajustes, Input, YouTube (190) y Netflix funcionan.
 

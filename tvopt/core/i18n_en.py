@@ -332,6 +332,40 @@ Entorno: ADB (ruta a adb), TV_SERIAL (ip:puerto).
   not touched.
 Environment: ADB (path to adb), TV_SERIAL (ip:port).
 """,
+    # ---- entrenos (run.py training)
+    "La tele ya pide la semana a {host}": "The TV now asks {host} for the week",
+    "La tele ha olvidado la dirección y el token": "The TV has forgotten the address and the token",
+    "Falta el complemento Training en la tele: instálalo con run.py launcher --profile <tele>": (
+        "The Training add-on is not on the TV: install it with run.py launcher --profile <tv>"
+    ),
+    "La tele no aceptó la dirección y el token: {detail}": "The TV did not accept the address and the token: {detail}",
+    "El complemento no guardó la dirección y el token": "The add-on did not keep the address and the token",
+    "El complemento Training no está instalado: no hay nada que olvidar": (
+        "The Training add-on is not installed: there is nothing to forget"
+    ),
+    "la semana de entrenos de garmin-coach en la tele: le da la dirección y el token por adb": (
+        "garmin-coach's week of training on the TV: gives it the address and the token over adb"
+    ),
+    "https://… de garmin-coach (si no, GARMIN_TV_URL o la pregunta); el token: GARMIN_TV_TOKEN o la pregunta": (
+        "garmin-coach's https://… (by default GARMIN_TV_URL, or it asks); the token: GARMIN_TV_TOKEN, or it asks"
+    ),
+    "borra de la tele la dirección y el token": "removes the address and the token from the TV",
+    "El tema de {profile} no tiene training_app: la semana no saldrá en el inicio, solo en la app": (
+        "The theme of {profile} has no training_app: the week will not show on Home, only in the app"
+    ),
+    "Dirección de garmin-coach (https://…): ": "garmin-coach address (https://…): ",
+    "Dirección no válida: https:// y solo el nombre del servidor, sin ruta": (
+        "Invalid address: https:// and only the server's name, no path"
+    ),
+    "Token de la tele (tvk_…): ": "TV token (tvk_…): ",
+    "Token no válido: crea uno con garmin-coach tv-token NOMBRE": (
+        "Invalid token: create one with garmin-coach tv-token NAME"
+    ),
+    "garmin-coach no acepta ese token (401)": "garmin-coach does not accept that token (401)",
+    "No se pudo probar el token desde aquí ({detail}); se guarda igual": (
+        "Could not test the token from here ({detail}); it is saved anyway"
+    ),
+    "El token vale: garmin-coach devuelve la semana": "The token works: garmin-coach returns the week",
 }
 
 # Los textos propios de argparse, en español (en inglés salen tal cual).

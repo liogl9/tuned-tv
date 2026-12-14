@@ -11,7 +11,8 @@
     "io.github.sumyabazar1.weather",
     "io.github.maxhayim.headphones",
     "com.gathin.btconnect",
-    "io.github.maxhayim.remoteaccess"
+    "io.github.maxhayim.remoteaccess",
+    "io.github.tunedtv.training"
   ],
   "stock_home_redirect": "com.amazon.tv.launcher",
   "launch_actions": [

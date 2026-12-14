@@ -31,7 +31,8 @@
     "io.github.sumyabazar1.weather",
     "io.github.maxhayim.headphones",
     "com.gathin.btconnect",
-    "io.github.maxhayim.remoteaccess"
+    "io.github.maxhayim.remoteaccess",
+    "io.github.tunedtv.training"
   ],
   "app_library": true,
   "library_button": true,

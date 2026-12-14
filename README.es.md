@@ -146,6 +146,15 @@ Para compilarlo necesitas además:
 - **una clave de firma estable** (por defecto `~/.android/debug.keystore`). Android solo actualiza una app firmada con
   la misma clave, así que guarda una copia.
 
+### Los entrenos de la semana en la tele
+
+Con garmin-coach en un servidor al que llegues por HTTPS, el complemento **Training** enseña los
+entrenos de la semana: una tira de siete días bajo el reloj (hoy marcado, lo hecho, la disposición, los km, la carga y
+los días que faltan para la carrera) cuando el tema tiene `"training_app": "io.github.tunedtv.training"`, y su icono
+abre la semana entera con cada paso. En el servidor, `garmin-coach tv-token salon` da un token de solo lectura; después
+`uv run run.py training --perfil <perfil>` pide la dirección y el token y se los pasa a la tele por adb (`--olvidar`
+los borra).
+
 Los parches están en [`launcher/patches/`](launcher/patches/), sobre la versión de cleanyourtv que dice
 [`launcher/patches/BASE`](launcher/patches/BASE). [Cómo funciona](docs/how-it-works.es.md#el-launcher) explica cada
 pieza.

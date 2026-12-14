@@ -28,6 +28,7 @@
   "show_library_pill": false,
   "library_ok_opens": true,
   "weather_app": "io.github.sumyabazar1.weather",
+  "training_app": "io.github.tunedtv.training",
   "adb_warning": true,
   "header_capsule": true,
   "top_bar_capsule": true,

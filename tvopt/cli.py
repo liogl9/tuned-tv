@@ -144,6 +144,63 @@ def launcher(profile_id: str, build_only: bool, force: bool) -> int:
         return 1
 
 
+def entrenos(profile_id: str, url: str | None, forget: bool) -> int:
+    """La semana de entrenos de garmin-coach en la tele: dirección y token al complemento Training, por adb."""
+    import getpass
+
+    from tvopt.android_tv import training
+    from tvopt.android_tv.launcher import theme
+    from tvopt.core.log import Fail, Log
+
+    log = Log()
+    try:
+        if not PROFILE_ID_RE.match(profile_id):
+            raise Fail(2, tr("Nombre de perfil inválido: {profile}", profile=profile_id))
+        launcher_dir = profiles_dir() / profile_id / "launcher"
+        if theme.config(launcher_dir).get("training_app") != training.PKG:
+            log.warn(
+                tr(
+                    "El tema de {profile} no tiene training_app: la semana no saldrá en el inicio, solo en la app",
+                    profile=profile_id,
+                )
+            )
+        serial = os.environ.get("TV_SERIAL")
+        if not serial:
+            raise Fail(2, tr("Define TV_SERIAL (ip:puerto)"))
+        token = base = ""
+        if not forget:
+            raw = url or os.environ.get("GARMIN_TV_URL") or input(tr("Dirección de garmin-coach (https://…): "))
+            base = training.base_url(raw) or ""
+            if not base:
+                raise Fail(2, tr("Dirección no válida: https:// y solo el nombre del servidor, sin ruta"))
+            token = os.environ.get("GARMIN_TV_TOKEN") or getpass.getpass(tr("Token de la tele (tvk_…): "))
+            token = token.strip()
+            if not training.valid_token(token):
+                raise Fail(2, tr("Token no válido: crea uno con garmin-coach tv-token NOMBRE"))
+            result = training.check_server(base, token)
+            if result == "token":
+                raise Fail(1, tr("garmin-coach no acepta ese token (401)"))
+            if result != "ok":
+                log.warn(tr("No se pudo probar el token desde aquí ({detail}); se guarda igual", detail=result))
+            else:
+                log.ok(tr("El token vale: garmin-coach devuelve la semana"))
+        adb = Adb(serial, warn=log.warn)
+        adb.connect()
+        if forget:
+            training.forget(adb, log)
+        else:
+            training.connect(adb, base, token, log)
+        return 0
+    except Fail as e:
+        log.error(str(e))
+        return e.code
+    except AdbError as e:
+        log.error(str(e))
+        return 1
+    except (EOFError, KeyboardInterrupt):
+        return 130
+
+
 def _names(spanish: str, english: str) -> tuple[str, str]:
     """Las dos formas de una opción valen siempre; la ayuda enseña primero la del idioma de quien la lee."""
     return (english, spanish) if language() == "en" else (spanish, english)
@@ -198,6 +255,32 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help=tr("recompila y reinstala aunque no haya cambios"),
     )
+    ent = sub.add_parser(
+        "entrenos",
+        aliases=["training"],
+        help=tr("la semana de entrenos de garmin-coach en la tele: le da la dirección y el token por adb"),
+    )
+    ent.add_argument(
+        *_names("--perfil", "--profile"),
+        dest="perfil",
+        metavar=tr("PERFIL"),
+        required=True,
+        help=tr("perfil de la tele (carpeta de profiles/)"),
+    )
+    ent.add_argument(
+        *_names("--direccion", "--url"),
+        dest="direccion",
+        metavar="URL",
+        help=tr(
+            "https://… de garmin-coach (si no, GARMIN_TV_URL o la pregunta); el token: GARMIN_TV_TOKEN o la pregunta"
+        ),
+    )
+    ent.add_argument(
+        *_names("--olvidar", "--forget"),
+        dest="olvidar",
+        action="store_true",
+        help=tr("borra de la tele la dirección y el token"),
+    )
     return parser
 
 
@@ -221,4 +304,6 @@ def main(argv: list[str] | None = None) -> int:
         return resultados(parsed.perfil)
     if parsed.orden == "launcher":
         return launcher(parsed.perfil, parsed.solo_compilar, parsed.forzar)
+    if parsed.orden in ("entrenos", "training"):
+        return entrenos(parsed.perfil, parsed.direccion, parsed.olvidar)
     return 2

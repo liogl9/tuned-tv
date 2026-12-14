@@ -146,6 +146,15 @@ To build it you also need:
 - **a stable signing key** (`~/.android/debug.keystore` by default). Android only updates an app signed with the same
   key, so keep a copy.
 
+### This week's training on the TV
+
+With garmin-coach on a server you reach over HTTPS, the **Training** add-on shows the week's
+workouts: a strip of the seven days under the clock (today marked, what was done, the week's readiness, km, load and
+days to the race) when the theme has `"training_app": "io.github.tunedtv.training"`, and its tile opens the whole week
+with every step. On the server, `garmin-coach tv-token living-room` gives a read-only token; then
+`uv run run.py training --profile <profile>` asks for the address and the token and hands them to the TV over adb
+(`--forget` removes them).
+
 The patches live in [`launcher/patches/`](launcher/patches/), on top of the cleanyourtv version in
 [`launcher/patches/BASE`](launcher/patches/BASE). [How it works](docs/how-it-works.md#the-launcher) explains each piece.
 
