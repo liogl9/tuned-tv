@@ -14,14 +14,14 @@ with a green line, missed days with a red title, rest days faded.
  addons/training/README.md                     |  16 ++
  addons/training/app/build.gradle              |  36 +++
  .../training/app/src/main/AndroidManifest.xml |  37 +++
- .../io/github/tunedtv/training/Rules.java     |  96 +++++++
+ .../io/github/tunedtv/training/Rules.java     | 106 ++++++++
  .../tunedtv/training/TrainingActivity.java    | 133 +++++++++
- .../github/tunedtv/training/WeekProvider.java | 242 +++++++++++++++++
+ .../github/tunedtv/training/WeekProvider.java | 245 +++++++++++++++++
  .../app/src/main/res/drawable/banner.xml      |  16 ++
  .../app/src/main/res/drawable/icon.xml        |  10 +
  .../app/src/main/res/values-es/strings.xml    |  10 +
  .../app/src/main/res/values/strings.xml       |  10 +
- .../io/github/tunedtv/training/RulesTest.java |  59 ++++
+ .../io/github/tunedtv/training/RulesTest.java |  72 +++++
  addons/training/build.gradle                  |   3 +
  addons/training/gradle.properties             |   1 +
  .../gradle/wrapper/gradle-wrapper.jar         | Bin 0 -> 43504 bytes
@@ -35,7 +35,7 @@ with a green line, missed days with a red title, rest days faded.
  .../app/src/main/res/layout/activity_main.xml |  58 ++++
  launcher/app/src/main/res/values/config.xml   |   6 +
  .../com/gathin/tvhome/TrainingWeekTest.java   |  62 +++++
- 25 files changed, 1463 insertions(+), 2 deletions(-)
+ 25 files changed, 1489 insertions(+), 2 deletions(-)
  create mode 100644 addons/training/.gitignore
  create mode 100644 addons/training/README.md
  create mode 100644 addons/training/app/build.gradle
@@ -177,10 +177,10 @@ index 00000000..b06cabce
 +</manifest>
 diff --git a/addons/training/app/src/main/java/io/github/tunedtv/training/Rules.java b/addons/training/app/src/main/java/io/github/tunedtv/training/Rules.java
 new file mode 100644
-index 00000000..201d8498
+index 00000000..e0ea50e2
 --- /dev/null
 +++ b/addons/training/app/src/main/java/io/github/tunedtv/training/Rules.java
-@@ -0,0 +1,96 @@
+@@ -0,0 +1,106 @@
 +package io.github.tunedtv.training;
 +
 +import java.util.Locale;
@@ -247,6 +247,16 @@ index 00000000..201d8498
 +            if (p < 1 || p > 65535) return null;
 +        }
 +        return "https://" + host.toLowerCase(Locale.ROOT);
++    }
++
++    /**
++     * The base address from a host name and an optional port, as adb sets them: Android 11's `content` command takes
++     * no value with a colon in it, so the address cannot travel whole. Null when baseUrl would refuse it.
++     */
++    static String baseUrlOf(String host, Integer port) {
++        if (host == null || host.indexOf(':') >= 0) return null;
++        if (port != null && (port < 1 || port > 65535)) return null;
++        return baseUrl("https://" + host + (port == null ? "" : ":" + port));
 +    }
 +
 +    /** A garmin-coach TV token: "tvk_" and URL-safe base64. */
@@ -418,10 +428,10 @@ index 00000000..c371af6b
 +}
 diff --git a/addons/training/app/src/main/java/io/github/tunedtv/training/WeekProvider.java b/addons/training/app/src/main/java/io/github/tunedtv/training/WeekProvider.java
 new file mode 100644
-index 00000000..c0a906e3
+index 00000000..126ea22d
 --- /dev/null
 +++ b/addons/training/app/src/main/java/io/github/tunedtv/training/WeekProvider.java
-@@ -0,0 +1,242 @@
+@@ -0,0 +1,245 @@
 +package io.github.tunedtv.training;
 +
 +import android.content.ContentProvider;
@@ -458,7 +468,8 @@ index 00000000..c0a906e3
 + * content://AUTHORITY/config  one row: configured (1 or 0), host. Never the token.
 + *
 + * The server address and the token are set from the computer over adb (tuned-tv: run.py training), with
-+ * `content insert --uri content://AUTHORITY/config --bind url:s:... --bind token:s:...`, and cleared with
++ * `content insert --uri content://AUTHORITY/config --bind host:s:... [--bind port:i:...] --bind token:s:...` (the
++ * host without https:// and the port apart: Android 11's `content` takes no value with a colon), and cleared with
 + * `content delete`. Only the shell, root and this app may write them; any app may read the texts, which carry the
 + * same as the screen.
 + */
@@ -623,7 +634,9 @@ index 00000000..c0a906e3
 +    public Uri insert(Uri uri, ContentValues values) {
 +        if (!"config".equals(uri.getLastPathSegment())) return null;
 +        if (!writerAllowed()) throw new SecurityException("only adb may set the server");
-+        String b = Rules.baseUrl(values == null ? null : values.getAsString("url"));
++        Integer port = values == null ? null : values.getAsInteger("port");
++        boolean badPort = values != null && values.containsKey("port") && port == null;
++        String b = values == null || badPort ? null : Rules.baseUrlOf(values.getAsString("host"), port);
 +        String t = values == null ? null : values.getAsString("token");
 +        if (b == null || !Rules.validToken(t)) throw new IllegalArgumentException("bad url or token");
 +        Context ctx = getContext();
@@ -736,10 +749,10 @@ index 00000000..d455cb63
 +</resources>
 diff --git a/addons/training/app/src/test/java/io/github/tunedtv/training/RulesTest.java b/addons/training/app/src/test/java/io/github/tunedtv/training/RulesTest.java
 new file mode 100644
-index 00000000..c05e36c3
+index 00000000..c69ccfbf
 --- /dev/null
 +++ b/addons/training/app/src/test/java/io/github/tunedtv/training/RulesTest.java
-@@ -0,0 +1,59 @@
+@@ -0,0 +1,72 @@
 +package io.github.tunedtv.training;
 +
 +import static org.junit.Assert.assertEquals;
@@ -778,6 +791,19 @@ index 00000000..c05e36c3
 +        assertNull(Rules.baseUrl("https://pi.example.ts.net:99999"));
 +        assertNull(Rules.baseUrl("https://"));
 +        assertNull(Rules.baseUrl(null));
++    }
++
++    @Test
++    public void baseUrlOfHostAndPort() {
++        assertEquals("https://pi.example.ts.net", Rules.baseUrlOf("Pi.Example.ts.net", null));
++        assertEquals("https://pi.example.ts.net:8443", Rules.baseUrlOf("pi.example.ts.net", 8443));
++        assertNull(Rules.baseUrlOf("pi.example.ts.net:8443", null));
++        assertNull(Rules.baseUrlOf("pi.example.ts.net/tv", null));
++        assertNull(Rules.baseUrlOf("user@example.com", null));
++        assertNull(Rules.baseUrlOf("pi.example.ts.net", 0));
++        assertNull(Rules.baseUrlOf("pi.example.ts.net", 70000));
++        assertNull(Rules.baseUrlOf("", null));
++        assertNull(Rules.baseUrlOf(null, null));
 +    }
 +
 +    @Test
@@ -2524,4 +2550,5 @@ index 00000000..37a60ddb
 +    }
 +}
 -- 
-2.47.3
+2.42.0.windows.2
+

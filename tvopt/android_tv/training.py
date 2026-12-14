@@ -70,14 +70,21 @@ def configured(adb: Adb) -> str | None:
     return m.group(1) if m else None
 
 
+def _binds(url: str) -> str:
+    """El host y el puerto por separado: el content de Android 11 no acepta un valor con «:» (https://…, :8443)."""
+    host, _, port = url.removeprefix("https://").partition(":")
+    return f"--bind host:s:{host}" + (f" --bind port:i:{port}" if port else "")
+
+
 def connect(adb: Adb, url: str, token: str, log: Log) -> None:
     """Pone la dirección y el token en el complemento y comprueba que los tiene."""
     if not installed(adb):
         raise Fail(1, tr("Falta el complemento Training en la tele: instálalo con run.py launcher --profile <tele>"))
     # El token llega por la entrada estándar; la dirección ya está validada (https y un host, sin comillas).
-    script = f'IFS= read -r t; content insert --uri {URI} --bind url:s:{url} --bind token:s:"$t"'
+    script = f'IFS= read -r t; content insert --uri {URI} {_binds(url)} --bind token:s:"$t"'
     rc, out = adb.shell_input(script, token + "\n")
-    if rc != 0 or "Exception" in out:
+    # content de Android 11 sale con 0 aunque falle: el error solo se ve en la salida («[ERROR] …» o una excepción).
+    if rc != 0 or "Exception" in out or "[ERROR]" in out:
         raise Fail(1, tr("La tele no aceptó la dirección y el token: {detail}", detail=out.strip()[:200]))
     host = configured(adb)
     if not host:

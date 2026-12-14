@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -63,9 +64,14 @@ class FakeAdb:
     def shell_input(self, script: str, data: str, timeout: float = 60) -> tuple[int, str]:
         self.calls.append(script)
         assert data.strip() not in script  # el token nunca va en la orden
+        binds = dict(b.split(":", 1) for b in re.findall(r"--bind (\S+)", script))
+        if any(":" in v.split(":", 1)[1] for v in binds.values()):
+            # Como el content de Android 11: un valor con «:» no vale, y sale con 0.
+            return 0, "[ERROR] Binding not well formed"
         if self.keeps:
-            url = script.split("--bind url:s:", 1)[1].split(" ", 1)[0]
-            self.saved = {"url": url, "token": data.strip()}
+            host = binds["host"].removeprefix("s:")
+            port = binds.get("port", "").removeprefix("i:")
+            self.saved = {"url": "https://" + host + (f":{port}" if port else ""), "token": data.strip()}
         return 0, ""
 
 
@@ -76,6 +82,18 @@ def test_connect_and_forget() -> None:
     assert all(TOKEN not in c for c in adb.calls)
     training.forget(adb, Log())  # type: ignore[arg-type]
     assert adb.saved == {}
+    training.connect(adb, "https://pi.example.ts.net:8443", TOKEN, Log())  # type: ignore[arg-type]
+    assert adb.saved == {"url": "https://pi.example.ts.net:8443", "token": TOKEN}
+    assert any("--bind host:s:pi.example.ts.net --bind port:i:8443 " in c for c in adb.calls)
+
+
+def test_connect_fails_when_content_prints_an_error() -> None:
+    class Refuses(FakeAdb):
+        def shell_input(self, script: str, data: str, timeout: float = 60) -> tuple[int, str]:
+            return 0, "[ERROR] Binding not well formed: host:s:x"
+
+    with pytest.raises(Fail):
+        training.connect(Refuses(), "https://pi.example.ts.net", TOKEN, Log())  # type: ignore[arg-type]
 
 
 def test_connect_needs_the_add_on_and_checks_it_kept_them() -> None:
