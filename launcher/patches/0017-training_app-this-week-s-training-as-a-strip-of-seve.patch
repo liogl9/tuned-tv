@@ -30,12 +30,12 @@ with a green line, missed days with a red title, rest days faded.
  addons/training/gradlew.bat                   |  94 +++++++
  addons/training/settings.gradle               |  16 ++
  .../main/java/com/gathin/tvhome/Config.java   |   9 +-
- .../java/com/gathin/tvhome/MainActivity.java  |  86 ++++++
- .../java/com/gathin/tvhome/TrainingWeek.java  | 201 ++++++++++++++
+ .../java/com/gathin/tvhome/MainActivity.java  |  87 ++++++
+ .../java/com/gathin/tvhome/TrainingWeek.java  | 212 +++++++++++++++
  .../app/src/main/res/layout/activity_main.xml |  58 ++++
  launcher/app/src/main/res/values/config.xml   |   6 +
- .../com/gathin/tvhome/TrainingWeekTest.java   |  62 +++++
- 25 files changed, 1489 insertions(+), 2 deletions(-)
+ .../com/gathin/tvhome/TrainingWeekTest.java   |  72 +++++
+ 25 files changed, 1511 insertions(+), 2 deletions(-)
  create mode 100644 addons/training/.gitignore
  create mode 100644 addons/training/README.md
  create mode 100644 addons/training/app/build.gradle
@@ -2043,7 +2043,7 @@ index 817d9696..4d41cee7 100644
  
      /**
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
-index f9f2d633..91f739a9 100644
+index f9f2d633..985f9322 100644
 --- a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
 @@ -212,6 +212,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
@@ -2109,7 +2109,7 @@ index f9f2d633..91f739a9 100644
          if (gameDay == null) {
              updateRace();
              return;
-@@ -3344,6 +3358,78 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
+@@ -3344,6 +3358,79 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
          libraryFromVpnPill = true;
      }
  
@@ -2122,7 +2122,7 @@ index f9f2d633..91f739a9 100644
 +    /**
 +     * training_app: the status line and one cell per day, rebuilt when the add-on has a new copy (a few times an hour
 +     * at most). Today's cell has an orange edge, done days a green line, missed days a red title, rest days fade.
-+     * Text only, nothing animates.
++     * A long title wraps, up to three lines: they still end above the dock. Text only, nothing animates.
 +     */
 +    private void updateTraining() {
 +        View panel = findViewById(R.id.trainingPanel);
@@ -2152,14 +2152,15 @@ index f9f2d633..91f739a9 100644
 +            bg.setColor(0x8C05070C);
 +            if (day.today) bg.setStroke(Math.round(2 * density), TRAINING_ORANGE);
 +            cell.setBackground(bg);
-+            cell.addView(trainingText(day.label, 11, day.today ? TRAINING_ORANGE : 0xB3FFFFFF, true));
++            cell.addView(trainingText(day.label, 11, day.today ? TRAINING_ORANGE : 0xB3FFFFFF, true, 1));
 +            int titleColor = "missed".equals(day.state) ? TRAINING_RED : 0xFFFFFFFF;
-+            TextView title = trainingText(day.title, 14, titleColor, false);
++            TextView title = trainingText(day.title, 13, titleColor, false, 3);
 +            title.setPadding(0, Math.round(4 * density), 0, 0);
 +            cell.addView(title);
-+            if (!day.line.isEmpty()) {
++            String line = TrainingWeek.cellLine(day.line);
++            if (!line.isEmpty()) {
 +                boolean done = "done".equals(day.state) || "extra".equals(day.state);
-+                cell.addView(trainingText(day.line, 11, done ? TRAINING_GREEN : 0x99FFFFFF, false));
++                cell.addView(trainingText(line, 11, done ? TRAINING_GREEN : 0x99FFFFFF, false, 2));
 +            }
 +            if ("rest".equals(day.state)) cell.setAlpha(0.55f);
 +            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(cellW, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -2169,12 +2170,12 @@ index f9f2d633..91f739a9 100644
 +        panel.setVisibility(View.VISIBLE);
 +    }
 +
-+    private TextView trainingText(String text, int sp, int color, boolean caps) {
++    private TextView trainingText(String text, int sp, int color, boolean caps, int maxLines) {
 +        TextView t = new TextView(this);
 +        t.setText(text);
 +        t.setTextSize(sp);
 +        t.setTextColor(color);
-+        t.setSingleLine(true);
++        t.setMaxLines(maxLines);
 +        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
 +        t.setTypeface(UiFont.get(this, R.string.font_medium));
 +        if (caps) {
@@ -2190,10 +2191,10 @@ index f9f2d633..91f739a9 100644
          View block = findViewById(R.id.weatherBlock);
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/TrainingWeek.java b/launcher/app/src/main/java/com/gathin/tvhome/TrainingWeek.java
 new file mode 100644
-index 00000000..67a7b9ef
+index 00000000..7fcc3a5f
 --- /dev/null
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/TrainingWeek.java
-@@ -0,0 +1,201 @@
+@@ -0,0 +1,212 @@
 +package com.gathin.tvhome;
 +
 +import android.content.Context;
@@ -2253,6 +2254,17 @@ index 00000000..67a7b9ef
 +            this.kicker = kicker;
 +            this.status = status;
 +        }
++    }
++
++    /**
++     * A day's line as its cell shows it: the distance or time, and the pace under it. The coach's notes after the
++     * dash never fit in a cell (the add-on's tile has them whole), so they are left out.
++     */
++    static String cellLine(String line) {
++        int dash = line.indexOf(" — ");
++        String s = (dash > 0 ? line.substring(0, dash) : line).trim();
++        int dot = s.indexOf(" · ");
++        return dot < 0 ? s : s.substring(0, dot).trim() + "\n" + s.substring(dot + 3).trim();
 +    }
 +
 +    private final Context ctx;
@@ -2483,10 +2495,10 @@ index b8ca9504..c6fb5911 100644
           Off by default. A theme can set "adb_warning". -->
 diff --git a/launcher/app/src/test/java/com/gathin/tvhome/TrainingWeekTest.java b/launcher/app/src/test/java/com/gathin/tvhome/TrainingWeekTest.java
 new file mode 100644
-index 00000000..37a60ddb
+index 00000000..807844e0
 --- /dev/null
 +++ b/launcher/app/src/test/java/com/gathin/tvhome/TrainingWeekTest.java
-@@ -0,0 +1,62 @@
+@@ -0,0 +1,72 @@
 +package com.gathin.tvhome;
 +
 +import static org.junit.Assert.assertEquals;
@@ -2538,6 +2550,16 @@ index 00000000..37a60ddb
 +        List<Object[]> bad = week();
 +        bad.set(2, new Object[] {"x"});
 +        assertNull(TrainingWeek.fromRows(bad, null));
++    }
++
++    @Test
++    public void cellLineDropsTheNotesAndBreaksAtTheDot() {
++        assertEquals("3 × 8:00\n5:45–5:50/km", TrainingWeek.cellLine("3 × 8:00 · 5:45–5:50/km — RPE 6. FC 175-183, no…"));
++        assertEquals("35:00\n6:45–7:05/km · 5 km", TrainingWeek.cellLine("35:00 · 6:45–7:05/km · 5 km"));
++        assertEquals("45:00", TrainingWeek.cellLine("45:00 — Muy suave"));
++        assertEquals("8 km", TrainingWeek.cellLine("8 km"));
++        assertEquals("— Solo notas", TrainingWeek.cellLine("— Solo notas"));
++        assertEquals("", TrainingWeek.cellLine(""));
 +    }
 +
 +    @Test
