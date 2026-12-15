@@ -50,7 +50,7 @@
   "wallpaper_true_color": false,
   "wallpaper_dim": 14,
   "cinematic_home": false,
-  "dock_title": true,
+  "dock_title": false,
   "dock_glass": false,
   "dock_opacity": 62,
   "dock_even_padding": true,
